@@ -1,6 +1,6 @@
 # Indigo VoiceAssist
 
-A voice agent that calls passengers whose flight was cancelled, verifies them, and rebooks or refunds them. It speaks English and Hindi. A dashboard shows what happened on every call, and a mobile page lets anyone with the access code talk to it.
+A voice agent that calls passengers whose flight was cancelled, verifies them, and rebooks or refunds them. It speaks English and Hindi. A dashboard shows what happened on every call, and a mobile page lets anyone with the link talk to it.
 
 Student project for Mesa School, using a mock API and mock data. Not affiliated with or endorsed by IndiGo.
 
@@ -29,13 +29,13 @@ You need [Node.js](https://nodejs.org) 22 or newer. There is nothing to install.
 
 ## Put it online with Vercel
 
-1. In Vercel, add these settings for Production: `MESA_API_KEY`, `MESA_BASE_URL`, `BOLNA_API_KEY`, `BOLNA_AGENT_ID`, `DASHBOARD_PASSWORD`, `CALL_ACCESS_CODE`, `MAX_CALLS_PER_DAY`.
+1. In Vercel, add these settings for Production: `MESA_API_KEY`, `MESA_BASE_URL`, `BOLNA_API_KEY`, `BOLNA_AGENT_ID`, `MAX_CALLS_PER_DAY`.
 2. Deploy:
    ```
    npx vercel deploy --prod
    ```
 
-The dashboard asks for the password. The call page asks for the access code.
+Anyone with the link can view the dashboard and make a web call. `MAX_CALLS_PER_DAY` limits calls. Placing phone calls and changing settings work only on the local version.
 
 ## Check it
 

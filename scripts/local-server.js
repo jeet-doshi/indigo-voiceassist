@@ -1,4 +1,4 @@
-// Local dashboard: npm start, then open http://localhost:3000. Only this computer can use it, so it needs no password.
+// Local dashboard: npm start, then open http://localhost:3000. Only this computer can use it, so it can also place phone calls.
 import { createServer } from 'node:http';
 import { handle } from '../lib/app.js';
 

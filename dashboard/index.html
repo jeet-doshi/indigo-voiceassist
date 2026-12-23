@@ -37,9 +37,9 @@
     <h2>Operations</h2>
     <div class="ops">
       <div class="card"><h3>Agent status</h3><ul id="health" class="plain"><li class="muted">Checking</li></ul><dl id="agent" class="facts"></dl></div>
-      <div class="card"><h3>Place a phone call</h3>
-        <form id="call-form"><label for="phone">Passenger phone, with country code</label>
-          <div class="row"><input id="phone" type="tel" placeholder="+91 98765 43210" autocomplete="off" required><button class="primary">Call</button></div>
+      <div class="card"><h3>Ring a phone for a test call</h3>
+        <form id="call-form"><label for="phone">10-digit Indian mobile number</label>
+          <div class="row"><span class="prefix">+91</span><input id="phone" type="tel" inputmode="numeric" placeholder="98765 43210" maxlength="14" autocomplete="off" required><button class="primary">Call</button></div>
           <p id="call-result" role="status" class="muted"></p></form>
         <p class="muted">On a Bolna trial, only numbers you have verified in Bolna can be called.</p>
         <label class="switch"><input id="outbound" type="checkbox"> Allow calls from this dashboard</label>

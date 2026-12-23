@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 
-Object.assign(process.env, { DASHBOARD_PASSWORD: 'test-password', CALL_ACCESS_CODE: 'testcode' });
 const { handle } = await import('../lib/app.js');
 const server = createServer((req, res) => handle(req, res, { trusted: false, origin: 'https://app.test' }));
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -11,41 +10,44 @@ test.after(() => server.close());
 const base = `http://127.0.0.1:${server.address().port}`;
 const post = (path, body, headers = {}) => fetch(base + path, { method: 'POST', headers: { Origin: 'https://app.test', ...headers }, body: JSON.stringify(body) });
 
-test('Hosted: dashboard data, recordings and calling need a sign-in', async () => {
-  for (const path of ['/api/dashboard', '/api/dashboard?demo=1', '/api/health', '/api/agent', '/api/recording?id=x']) assert.equal((await fetch(base + path)).status, 401, path);
-  for (const path of ['/api/calls', '/api/outbound', '/api/callbacks']) assert.equal((await post(path, {})).status, 401, path);
+test('Hosted: anyone can open the dashboard and call page', async () => {
+  for (const path of ['/', '/call', '/api/dashboard?demo=1']) assert.equal((await fetch(base + path)).status, 200, path);
+  assert.equal((await fetch(`${base}/login`)).status, 404);
 });
-test('Hosted: wrong password is refused, right one opens the dashboard', async () => {
-  assert.equal((await post('/api/login', { password: 'wrong' })).status, 401);
-  assert.equal((await post('/api/login', {})).status, 401);
-  const res = await post('/api/login', { password: 'test-password' });
-  const cookie = res.headers.get('set-cookie');
-  assert.match(cookie, /HttpOnly; Secure; SameSite=Strict/);
-  assert.equal((await fetch(`${base}/api/dashboard?demo=1`, { headers: { Cookie: cookie.split(';')[0] } })).status, 200);
+test('Hosted: visitors cannot ring phones or change settings', async () => {
+  for (const path of ['/api/calls', '/api/outbound', '/api/callbacks']) assert.equal((await post(path, { phone: '+910000000000', enabled: true, id: 'x' })).status, 403, path);
 });
-test('Hosted: forged or expired sign-in cookies are refused', async () => {
-  for (const c of [`${Date.now() + 1e6}.abc`, '1.abc', 'x', '']) assert.equal((await fetch(`${base}/api/dashboard`, { headers: { Cookie: `va_session=${c}` } })).status, 401);
+test('Hosted: other websites cannot start calls', async () => {
+  assert.equal((await post('/api/call-session', {}, { Origin: 'https://evil.test' })).status, 403);
 });
-test('Hosted: calls need the access code and the right website', async () => {
-  for (const code of ['wrong', '', undefined, null, { a: 1 }]) assert.equal((await post('/api/call-session', { code })).status, 401);
-  assert.equal((await post('/api/call-session', { code: 'testcode' }, { Origin: 'https://evil.test' })).status, 403);
-  assert.equal((await post('/api/call-result', { code: 'wrong', id: 'x' })).status, 401);
+test('Hosted: web calls stop at the daily limit', async () => {
+  const saved = { ...process.env }; const realFetch = globalThis.fetch; const asked = [];
+  Object.assign(process.env, { BOLNA_API_KEY: 'k', BOLNA_AGENT_ID: 'a', MAX_CALLS_PER_DAY: '2' });
+  globalThis.fetch = async (url, o) => { if (String(url).startsWith(base)) return realFetch(url, o); asked.push(String(url)); return Response.json({ data: [{ id: '1' }, { id: '2' }], has_more: false }); };
+  try { assert.equal((await post('/api/call-session', {})).status, 429); assert.ok(!asked.some((u) => u.includes('web-call'))); }
+  finally { globalThis.fetch = realFetch; for (const k of ['BOLNA_API_KEY', 'BOLNA_AGENT_ID', 'MAX_CALLS_PER_DAY']) if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
 });
 test('Hosted: no route can rebook or refund, and private files are not served', async () => {
   for (const p of ['/api/rebook', '/api/refund']) assert.equal((await post(p, {})).status, 404);
   for (const p of ['/.env', '/lib/bolna.js', '/data/dashboard.json', '/agent/config.js']) assert.equal((await fetch(base + p)).status, 404);
 });
 test('Hosted: pages contain no secrets', async () => {
-  for (const p of ['/', '/login', '/call', '/app.js']) {
+  for (const p of ['/', '/call', '/app.js']) {
     const text = await (await fetch(base + p)).text();
-    for (const v of [process.env.BOLNA_API_KEY, process.env.MESA_API_KEY, 'test-password', 'testcode']) if (v) assert.ok(!text.includes(v), p);
+    for (const v of [process.env.BOLNA_API_KEY, process.env.MESA_API_KEY]) if (v) assert.ok(!text.includes(v), p);
   }
 });
-test('Hosted: with no password or code set, nobody gets in', async () => {
-  const { DASHBOARD_PASSWORD, CALL_ACCESS_CODE } = process.env;
-  delete process.env.DASHBOARD_PASSWORD; delete process.env.CALL_ACCESS_CODE;
-  assert.equal((await post('/api/login', { password: '' })).status, 401);
-  assert.equal((await post('/api/login', { password: 'undefined' })).status, 401);
-  assert.equal((await post('/api/call-session', { code: '' })).status, 503);
-  Object.assign(process.env, { DASHBOARD_PASSWORD, CALL_ACCESS_CODE });
+test('Local: phone calls go to +91 Indian mobiles only', async () => {
+  const local = createServer((req, res) => handle(req, res, { trusted: true, origin: 'https://app.test' }));
+  await new Promise((r) => local.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${local.address().port}/api/calls`;
+  const saved = { ...process.env }; const realFetch = globalThis.fetch; const rung = [];
+  Object.assign(process.env, { BOLNA_API_KEY: 'k', BOLNA_AGENT_ID: 'a' });
+  globalThis.fetch = async (u, o) => { if (String(u).startsWith('http://127')) return realFetch(u, o); rung.push(JSON.parse(o.body).recipient_phone_number); return Response.json({ status: 'queued', execution_id: 'e' }); };
+  const ring = async (phone) => (await realFetch(url, { method: 'POST', headers: { Origin: 'https://app.test' }, body: JSON.stringify({ phone }) })).status;
+  try {
+    for (const bad of ['', '12345', '+14155550123', '1234567890', '98765432101']) assert.equal(await ring(bad), 400, bad);
+    for (const good of ['98765 43210', '+91 98765 43210', '09876543210']) assert.equal(await ring(good), 200, good);
+    assert.deepEqual(rung, Array(3).fill('+919876543210'));
+  } finally { globalThis.fetch = realFetch; local.close(); for (const k of ['BOLNA_API_KEY', 'BOLNA_AGENT_ID']) if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
 });

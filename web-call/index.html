@@ -11,8 +11,6 @@
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#101c46;color:#fff;font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
 main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 24px 24px;display:flex;flex-direction:column}
 h1{font-size:28px;line-height:1.2;margin:0 0 10px;text-wrap:balance}p{margin:0 0 14px}.soft{color:#c3cdee}
-label{display:block;font-weight:600;margin-bottom:6px}
-input{width:100%;font:inherit;font-size:20px;letter-spacing:.08em;padding:13px 14px;border:0;border-radius:10px;color:var(--ink)}
 button{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:54px;padding:0 20px;cursor:pointer;width:100%}
 :focus-visible{outline:3px solid #9db6ff;outline-offset:3px}
 .go{background:#fff;color:var(--brand);margin-top:16px}.go:disabled{opacity:.6}.end{background:#c8322a;color:#fff}.mute{background:#2b3a72;color:#fff}.mute[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -33,7 +31,6 @@ footer{max-width:520px;margin:0 auto;padding:0 24px max(20px,env(safe-area-inset
     <h1>A call about your cancelled flight</h1>
     <p class="soft">Talk to the voice agent as if you were the passenger. It can move you to another flight or arrange a refund. Speak English, Hindi or both.</p>
     <form id="form">
-      <div id="code-box"><label for="code">Access code</label><input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20"></div>
       <button class="go" id="go">Start call</button>
     </form>
     <p class="soft" style="margin-top:12px">Your browser will ask to use the microphone. Choose Allow. Headphones give the clearest sound.</p>
@@ -78,16 +75,10 @@ const RESULT = {
   callback: ['Call back requested', 'Your preferred time has been noted. It is not confirmed yet.'],
   escalated: ['Noted for a colleague', 'This call needs a person. It was noted for the team; no live transfer was made.'],
 };
-// The code can come in the link after "#", which browsers do not send to servers.
-const linkCode = new URLSearchParams(location.hash.slice(1)).get('code');
-const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-if (linkCode) $('code').value = linkCode;
-$('code-box').hidden = Boolean(linkCode) || local;
-
 let call, answeredAt, ticker, sessionError, finished;
 const clock = () => { const s = Math.floor((Date.now() - answeredAt) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
-async function finish(id, code) {
+async function finish(id) {
   if (finished) return; finished = true;
   const length = answeredAt ? clock() : null;
   clearInterval(ticker); show('done');
@@ -95,7 +86,7 @@ async function finish(id, code) {
   $('done-text').textContent = `${length ? `The call lasted ${length}. ` : ''}Checking the result.`;
   for (let i = 0; id && i < 8; i++) {
     try {
-      const { outcome } = await post('/api/call-result', { id, code });
+      const { outcome } = await post('/api/call-result', { id });
       if (outcome !== 'in_progress' && (RESULT[outcome] || i > 4)) {
         const [title, text] = RESULT[outcome] || ['Call ended', 'No booking change was made on this call.'];
         $('done-title').textContent = title; $('done-text').textContent = `${text}${length ? ` The call lasted ${length}.` : ''}`;
@@ -111,13 +102,11 @@ $('form').onsubmit = async (e) => {
   e.preventDefault(); fail('');
   if (!window.BolnaWebCall) return fail('The call service did not load. Check your internet connection and refresh the page.');
   if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) return fail('This browser cannot make calls. Open this page in Chrome or Safari.');
-  const code = $('code').value.trim();
-  if (!code && !local) { $('code').focus(); return fail('Enter the access code to start.'); }
   sessionError = null; answeredAt = null; finished = false;
   $('lines').replaceChildren(); $('timer').textContent = ''; $('status').textContent = 'Connecting';
   $('mute').disabled = true; $('mute').textContent = 'Mute'; $('mute').setAttribute('aria-pressed', false);
   $('go').disabled = true; show('live');
-  call = new BolnaWebCall({ transcript: 'final', getSession: () => post('/api/call-session', { code }).catch((err) => { sessionError = err; throw err; }) });
+  call = new BolnaWebCall({ transcript: 'final', getSession: () => post('/api/call-session', {}).catch((err) => { sessionError = err; throw err; }) });
   call.on('state-change', (s) => { if (s === 'ringing') $('status').textContent = 'Ringing'; });
   call.on('call-start', () => { answeredAt = Date.now(); $('status').textContent = 'On the call'; $('mute').disabled = false; ticker = setInterval(() => { $('timer').textContent = clock(); }, 500); });
   call.on('volume-level', (v) => $('orb').style.setProperty('--v', v));
@@ -125,7 +114,7 @@ $('form').onsubmit = async (e) => {
     $('lines').replaceChildren(...call.getTranscript().map((l) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = l.role === 'user' ? 'You' : 'Agent'; li.append(b, l.text); return li; }));
     $('lines').scrollTop = $('lines').scrollHeight;
   });
-  call.on('call-end', ({ reason }) => { if (answeredAt) { if (reason === 'failed') fail('The connection dropped.'); finish(call.getRunId(), code); } });
+  call.on('call-end', ({ reason }) => { if (answeredAt) { if (reason === 'failed') fail('The connection dropped.'); finish(call.getRunId()); } });
   try { await call.start(); } catch (err) {
     if (finished || answeredAt) return;
     clearInterval(ticker); show('start');

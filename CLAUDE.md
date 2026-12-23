@@ -130,7 +130,7 @@ Bolna call records and logs -> our server (holds keys) -> dashboard
 Principles:
 
 - Bolna calls the Mesa API directly. No server of ours in the live call: less delay, nothing extra to break.
-- Hosted on Vercel at /call (access code, daily call limit) and / (password). Codes live in `.env` and Vercel settings only.
+- Hosted on Vercel at / (dashboard) and /call (web call), open to anyone with the link so evaluators need no sign-in **[own]**. A daily call limit protects credit. Phone calls and settings changes work only on the local version.
 - The dashboard is separate and read-only. If it breaks, calls still work.
 - The browser never receives an API key. The server hides phone numbers and tokens before sending data to it.
 - The dashboard has no way to rebook or refund. Never add one.
@@ -154,11 +154,11 @@ No packages are installed; Node.js 22+ only.
 
 ```
 agent/      prompt, Hindi style, handoff text, config.js (voice, model, timings), tools/*.json
-lib/        app.js (all routes), auth.js, store.js, bolna.js, agent-payload.js, analyze.js, call-quality.js
-api/        index.js, Vercel entry point: dashboard password and call access code required
+lib/        app.js (all routes), store.js, bolna.js, agent-payload.js, analyze.js, call-quality.js
+api/        index.js, Vercel entry point: view and web calls only
 web-call/   mobile page to talk to the agent, at /call
-dashboard/  dashboard, sign-in page, demo-calls.json (made-up calls, always labelled)
-scripts/    local-server.js (port 3000, this computer only, no password; keep it out of the root or Vercel runs it), setup-agent.js, call-report.js
+dashboard/  dashboard, demo-calls.json (made-up calls, always labelled)
+scripts/    local-server.js (port 3000, this computer only; keep it out of the root or Vercel runs it), setup-agent.js, call-report.js
 docs/       architecture.md
 tests/      mvp.test.js, hosted.test.js, eval-set.md, test-log.md
 data/       local state and test helpers, not in Git

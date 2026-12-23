@@ -25,9 +25,14 @@ let demo = false;
 let data = null;
 let selected = null;
 
+let testCall = null; // the phone call started from this page, to show how it is going
+function showCall() {
+  const c = !demo && testCall && data.calls.find((x) => x.id === testCall);
+  if (c) $('call-result').textContent = `Test call: ${nice(c.status)}${c.outcome === 'in_progress' ? '' : `, ${nice(c.outcome)}`}`;
+}
+
 async function api(path, body) {
   const res = await fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (res.status === 401) { location.replace('/login'); throw new Error('Please sign in.'); }
   const json = await res.json();
   if (!res.ok) throw new Error(json.error || 'Something went wrong');
   return json;
@@ -123,6 +128,9 @@ function render() {
     chart('Airline system requests', s.api.total ? [['Worked', s.api.total - s.api.failures - s.api.handled], ['No match or full', s.api.handled], ['Failed', s.api.failures]] : []),
   );
 
+  for (const n of $('call-form').querySelectorAll('input, button')) n.disabled = data.hosted;
+  if (data.hosted) $('call-result').textContent = 'Phone calls can only be started from the owner\'s computer. Use Open call page to talk to the agent here.';
+  else showCall();
   $('outbound').checked = data.outboundEnabled; $('outbound').disabled = !data.canSave;
   $('outbound-note').textContent = data.canSave ? 'This does not affect web calls or calls started inside Bolna.' : 'This setting can only be changed from the local dashboard.';
   const who = (c) => c.passenger?.name || 'Unverified passenger';
@@ -167,7 +175,7 @@ $('outbound').onchange = async (e) => { try { await api('/api/outbound', { enabl
 $('call-form').onsubmit = async (e) => {
   e.preventDefault();
   const button = e.target.querySelector('button'); button.disabled = true;
-  try { await api('/api/calls', { phone: $('phone').value }); $('call-result').textContent = 'Call requested. It will appear in the list shortly.'; $('phone').value = ''; load(); }
+  try { testCall = (await api('/api/calls', { phone: $('phone').value })).id; $('call-result').textContent = 'Calling now. Answer the phone.'; load(); }
   catch (err) { $('call-result').textContent = err.message; }
   button.disabled = false;
 };

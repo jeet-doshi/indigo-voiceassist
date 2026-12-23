@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  P([Passenger]) -->|opens call page, enters access code| W[Call page]
+  P([Passenger]) -->|opens call page| W[Call page]
   W -->|asks for a call| A[Our server on Vercel, holds the keys]
   A -->|creates a short-lived call session| B
   P <-->|live voice, browser or phone| B
@@ -12,7 +12,7 @@ flowchart LR
   LLM -->|4 tools: find booking, find flights, rebook, refund| M[(Mesa Sandbox API)]
   LLM -.->|only if a transfer number is set| H([Human colleague])
   B -->|call records, logs, recordings| A
-  A -->|after sign-in| D[Operations dashboard]
+  A --> D[Operations dashboard]
 ```
 
 | Part | Job | Files |
@@ -34,10 +34,11 @@ flowchart LR
 
 | Page or route | Protection |
 |---|---|
-| Dashboard, recordings, phone calls | Password, then a signed cookie for 24 hours |
-| Starting a web call | Access code, plus a daily limit on calls (`MAX_CALLS_PER_DAY`) |
+| Dashboard, transcripts, recordings | Open to anyone with the link, view only. Phone numbers are masked. Test passengers only |
+| Placing phone calls, changing settings | Refused when hosted; local version only |
+| Starting a web call | Open, with a daily limit on calls (`MAX_CALLS_PER_DAY`) |
 | API keys | Vercel settings only, never sent to the browser |
-| Local version | Reachable only from the same computer, so no password |
+| Local version | Reachable only from the same computer |
 
 ## Known limits
 

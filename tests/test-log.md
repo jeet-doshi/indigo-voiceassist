@@ -4,7 +4,7 @@ Result is **Pass**, **Fail** or **Not run**. A Pass needs a Bolna call ID as evi
 
 ## Automated checks, 23 Dec 2026, 12:01 PM IST
 
-`npm test`: 29 of 29 passed. They cover the live airline API (rebook, refund, wrong name, unknown PNR, full flight, wrong key), agent settings and rules, dashboard calculations, and who can reach what on the hosted version.
+`npm test`: 29 of 29 passed (rerun after sign-in was removed). They cover the live airline API (rebook, refund, wrong name, unknown PNR, full flight, wrong key), agent settings and rules, dashboard calculations, and who can reach what on the hosted version.
 
 ## Voice cases
 
@@ -80,8 +80,9 @@ The wait before the flight search still varies. Sometimes the agent searches fir
 | Check | Result |
 |---|---|
 | Phone-size layout (375 px), dashboard and call page | Pass, no sideways scrolling |
-| Microphone blocked, wrong code, missing code | Pass, clear message each time |
+| Microphone blocked | Pass, clear message |
 | Start, end and result screen, local call page | Pass |
-| Deployed page loads, issues a call session, refuses wrong codes | Pass |
+| Deployed page loads and issues a call session | Pass |
+| Ringing a real phone from the local dashboard | **Not run**, number rules checked by automated test only |
 | Full spoken call through the deployed page on a real phone | **Not run** |
 | How the voice sounds | **Not run**, needs a person to listen |
