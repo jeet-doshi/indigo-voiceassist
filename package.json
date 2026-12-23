@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js",
+    "start": "node --env-file-if-exists=.env scripts/local-server.js",
     "setup-agent": "node --env-file-if-exists=.env scripts/setup-agent.js",
     "check-agent": "node --env-file-if-exists=.env scripts/setup-agent.js --dry-run",
     "test": "node --env-file-if-exists=.env --test tests/*.test.js",

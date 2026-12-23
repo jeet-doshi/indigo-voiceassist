@@ -76,7 +76,7 @@ const RESULT = {
   rebooked: ['You are rebooked', 'The airline system confirmed your new flight.'],
   refunded: ['Your refund is raised', 'The airline system accepted your refund request.'],
   callback: ['Call back requested', 'Your preferred time has been noted. It is not confirmed yet.'],
-  escalated: ['Passed to a colleague', 'The call was sent to a person.'],
+  escalated: ['Noted for a colleague', 'This call needs a person. It was noted for the team; no live transfer was made.'],
 };
 // The code can come in the link after "#", which browsers do not send to servers.
 const linkCode = new URLSearchParams(location.hash.slice(1)).get('code');

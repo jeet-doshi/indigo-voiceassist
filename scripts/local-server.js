@@ -1,6 +1,6 @@
 // Local dashboard: npm start, then open http://localhost:3000. Only this computer can use it, so it needs no password.
 import { createServer } from 'node:http';
-import { handle } from './lib/app.js';
+import { handle } from '../lib/app.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 createServer((req, res) => {

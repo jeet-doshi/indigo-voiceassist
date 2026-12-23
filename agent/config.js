@@ -27,7 +27,8 @@ export const VOICE = {
 export const TRANSCRIBER = {
   provider: 'deepgram', model: 'nova-3', language: 'en', stream: true,
   encoding: 'linear16', sampling_rate: 16000, endpointing: 500, // silence (ms) before a pause counts as finished; 250 cut people off while spelling
-  keywords: 'IndiGo,PNR,refund,rebook,option',
+  // Product words, plus common Indian surnames so names are heard correctly
+  keywords: 'IndiGo,PNR,refund,rebook,Sharma,Verma,Gupta,Agarwal,Singh,Kumar,Patel,Shah,Mehta,Joshi,Das,Dey,Ghosh,Banerjee,Mukherjee,Reddy,Rao,Naidu,Iyer,Nair,Menon,Pillai,Khan,Ahmed,Kaur,Gill,Mishra,Pandey,Tiwari,Yadav,Jain,Desai,Kulkarni,Patil,Fernandes,Thomas',
 };
 
 // Short lines spoken while a tool runs. These replace the assignment's sample lines, which sounded scripted.

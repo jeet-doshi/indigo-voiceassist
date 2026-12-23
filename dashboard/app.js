@@ -6,7 +6,7 @@ function el(tag, props = {}, ...kids) {
   return node;
 }
 const LABEL = {
-  rebooked: 'Rebooked', refunded: 'Refunded', escalated: 'Sent to human', callback: 'Callback asked', failed: 'Call failed', unresolved: 'Not resolved',
+  rebooked: 'Rebooked', refunded: 'Refunded', escalated: 'Needs a person', callback: 'Callback asked', failed: 'Call failed', unresolved: 'Not resolved',
   in_progress: 'In progress', rule_violation: 'Rebooked and refunded', english: 'English', hindi: 'Hindi', mixed: 'Hindi and English', asked_for_human: 'Asked for person',
   verification_failed: 'Not verified', system_error: 'System error', outside_scope: 'Outside scope',
   get_booking: 'Find booking', get_alternative_flights: 'Find other flights', rebook_flight: 'Rebook', refund_booking: 'Refund', transfer_call: 'Transfer to human',

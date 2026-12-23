@@ -123,3 +123,12 @@ test('Call quality: measures speech, repeats, lookup delay and flight numbers', 
   const m = measureCall({ transcript: 'assistant: Hello!\nuser: yes\nassistant: Thank you. 6 E, 4 5 1 is cancelled.', latency_data: { interruption_stats: { agent_speaking_ms: 9000 } } }, logs);
   assert.deepEqual([m['Agent speaking (s)'], m['Requests for the PNR, including the first'], m['Verified to flight search (s)'], m['Agent lines with a flight number'], m['Agent lines opening with "Thank you"']], [9, 1, 4, 1, 1]);
 });
+test('Analysis: a request for a person stands out, without claiming a transfer', () => {
+  const c = analyzeCall({ id: '1', status: 'completed', extracted_data: { g: { 'Escalation Reason': { objective: 'asked_for_human' } } } }, []);
+  assert.deepEqual([c.outcome, c.escalated, c.transferred], ['escalated', true, false]);
+});
+test('Analysis: a web call callback is never shown as scheduled', () => {
+  const ex = (provider) => ({ id: '1', status: 'completed', rescheduled_at: '2026-12-23T18:00:00+05:30', telephony_data: { call_type: 'outbound', provider }, extracted_data: { g: { 'Callback Time': { subjective: 'Today at 6 PM' } } } });
+  assert.equal(analyzeCall(ex('web-call'), []).callback.scheduledAt, null);
+  assert.ok(analyzeCall(ex('plivo'), []).callback.scheduledAt);
+});

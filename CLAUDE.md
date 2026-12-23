@@ -155,11 +155,10 @@ No packages are installed; Node.js 22+ only.
 ```
 agent/      prompt, Hindi style, handoff text, config.js (voice, model, timings), tools/*.json
 lib/        app.js (all routes), auth.js, store.js, bolna.js, agent-payload.js, analyze.js, call-quality.js
-server.js   local entry point, port 3000, this computer only, no password
 api/        index.js, Vercel entry point: dashboard password and call access code required
 web-call/   mobile page to talk to the agent, at /call
 dashboard/  dashboard, sign-in page, demo-calls.json (made-up calls, always labelled)
-scripts/    setup-agent.js, call-report.js
+scripts/    local-server.js (port 3000, this computer only, no password; keep it out of the root or Vercel runs it), setup-agent.js, call-report.js
 docs/       architecture.md
 tests/      mvp.test.js, hosted.test.js, eval-set.md, test-log.md
 data/       local state and test helpers, not in Git
