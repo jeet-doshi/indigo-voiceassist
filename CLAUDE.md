@@ -50,14 +50,15 @@ Intro -> ask PNR + last name -> `get_booking` -> explain cancellation -> `get_al
 
 ### Must do
 
-- Say who you are and why you are calling. Before verification, do not reveal name, flight number, route, date, fare or anything else from the booking.
+- Opening, fixed by the owner: "Hello! I'm calling from IndiGo regarding a recent booking. Am I speaking with the passenger?" Do not say virtual assistant, AI or cancellation there. If asked, be honest about being virtual. Before verification, do not reveal name, flight number, route, date, fare or anything else from the booking.
 - Verify PNR + last name with `get_booking` first.
 - First failed match: ask the passenger to spell both again. Second failure: stop trying and transfer.
 - Offer up to 3 options, only those with `seats_left` above 0.
 - Rebook only after one named option and a clear yes. "Maybe the morning one" is not a yes: name the option and ask again. If they change their mind, get a new yes.
 - Refund only after every available option is declined AND a clear yes to the refund. If they ask for a refund first, mention the options briefly, then respect their answer.
 - Rebook or refund, never both on one call.
-- After a rebook, read back flight, date, time, seat. After a refund, read back amount, timeline, refund number.
+- Never announce flight numbers unless the passenger asks **[own, firm]**. Describe flights by day, time, arrival and city. They stay in API data and the dashboard. The PDF asks to read back the "flight", so confirm it by route, day, date, time and seat.
+- After a rebook, read back route, day, date, time, seat. After a refund, read back amount, timeline, refund number.
 - Transfer when the passenger insists on a human, or verification fails twice. After deciding to transfer, make no more API tool calls.
 - Tool failed or slow: say the failure line, offer a human, invent nothing.
 
@@ -164,6 +165,7 @@ data/       local state, not in Git
 - `npm run check-agent`: build the agent config, send nothing
 - `npm run setup-agent`: create or update the agent in Bolna. Edit files in `agent/`, never the Bolna website, or the next run overwrites it
 - `npm run setup-agent -- --web-domain=<name>.github.io`: also create the public web-call key
+- `npm run call-report`: compare the latest call with the first live call (speaking time, repeats, lookup delay)
 - `npm start`, `npm test`
 
 ## Secrets

@@ -2,35 +2,40 @@
 
 export const AGENT_NAME = 'Indigo VoiceAssist';
 
+// Spoken by Bolna as soon as the call connects. The prompt tells the agent not to repeat it.
 export const WELCOME = {
-  en: "Hello, this is Meera, IndiGo's virtual assistant. I'm calling about a cancellation that affects your upcoming flight, and I'd like to help you sort it out. Could you please tell me your booking reference and last name?",
-  hi: 'नमस्ते, मैं मीरा, IndiGo की वर्चुअल असिस्टेंट बोल रही हूँ। आपकी आने वाली फ्लाइट के कैंसिलेशन के बारे में कॉल किया है, और मैं आपकी मदद करना चाहती हूँ। क्या आप अपना बुकिंग रेफरेंस और सरनेम बता सकते हैं?',
+  en: "Hello! I'm calling from IndiGo regarding a recent booking. Am I speaking with the passenger?",
+  hi: 'नमस्ते! मैं IndiGo से आपकी एक बुकिंग के बारे में कॉल कर रही हूँ। क्या मेरी बात पैसेंजर से हो रही है?',
 };
 
 export const LLM = { provider: 'openai', model: 'gpt-4.1', temperature: 0.2, max_tokens: 250 };
 
-// One voice for both languages, so the agent does not change personality mid-call.
-const voice = (language) => ({
+// Sarvam customer-support voices. Same persona, Ishita, in both, so she does not change mid-call.
+// The Hindi one is made for Hindi mixed with English.
+const voice = (name, voice_id, language) => ({
   provider: 'sarvam',
-  provider_config: { voice: 'Priya', voice_id: 'priya', model: 'bulbul:v3', language, speed: 1 },
+  provider_config: { voice: name, voice_id, model: 'bulbul:v4-flash', language, speed: 1 },
   stream: true,
   buffer_size: 200,
   audio_format: 'wav',
 });
-export const VOICE = { en: voice('en'), hi: voice('hi') };
+export const VOICE = {
+  en: voice('Ishita (Customer)', 'ishita_en_customer', 'en'),
+  hi: voice('Ishita (Customer)', 'ishita_enhi_customer', 'hi'),
+};
 
 export const TRANSCRIBER = {
   provider: 'deepgram', model: 'nova-3', language: 'en', stream: true,
-  encoding: 'linear16', sampling_rate: 16000, endpointing: 250,
+  encoding: 'linear16', sampling_rate: 16000, endpointing: 500, // silence (ms) before a pause counts as finished; 250 cut people off while spelling
   keywords: 'IndiGo,PNR,refund,rebook,option',
 };
 
-// Hindi lines spoken while a tool runs. The English ones come from the assignment's tool JSON.
-export const HINDI_WAIT_LINES = {
-  get_booking: 'धन्यवाद। एक मिनट, मैं आपकी बुकिंग देख रही हूँ।',
-  get_alternative_flights: 'मैं आपके लिए दूसरी फ्लाइट्स देख रही हूँ।',
-  rebook_flight: 'जी, मैं आपको उस फ्लाइट में शिफ्ट कर रही हूँ।',
-  refund_booking: 'जी, मैं आपका रिफंड शुरू कर रही हूँ।',
+// Short lines spoken while a tool runs. These replace the assignment's sample lines, which sounded scripted.
+export const WAIT_LINES = {
+  get_booking: { en: 'Okay, let me pull that up.', hi: 'ठीक है, मैं अभी देखती हूँ।' },
+  get_alternative_flights: { en: 'Let me check the other flights.', hi: 'मैं दूसरी फ्लाइट्स देखती हूँ।' },
+  rebook_flight: { en: "Great, I'm booking that for you now.", hi: 'जी, मैं अभी बुक कर देती हूँ।' },
+  refund_booking: { en: 'Sure, let me raise that refund for you.', hi: 'जी, मैं आपका रिफंड शुरू कर देती हूँ।' },
 };
 
 export const CALL_SETTINGS = {

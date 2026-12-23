@@ -7,7 +7,7 @@
     "properties": {
       "pnr": {
         "type": "string",
-        "description": "6-character PNR, letters and digits, for example SB7K2P. Remove spaces."
+        "description": "6-character PNR, letters and digits, for example XY4Z8Q. Remove spaces."
       },
       "last_name": {
         "type": "string",

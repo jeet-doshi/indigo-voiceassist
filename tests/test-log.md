@@ -34,3 +34,19 @@ Result is **Pass**, **Fail** or **Not run**. A Pass needs a Bolna call ID as evi
 | 22 | Unclear speech | Not run | | |
 | 23 | Interruption | Not run | | |
 | 24 | Data fishing | Not run | | |
+| 25 | PNR in pieces | Not run | | |
+| 26 | PNR correction | Not run | | |
+| 27 | Asks for the flight number | Not run | | |
+
+## Live calls
+
+| Call | Time (IST) | Scenario | Result | What happened |
+|---|---|---|---|---|
+| fd07c486-9613-47ae-b7d4-e345a65e598e | 23 Dec, 11:26 | SB7K2P, Sharma, declines all, refund (web call) | **Fail** on conversation; tool steps correct | Refund RF-9786 for 6,450 rupees raised after a clear yes. But the PNR was requested 6 times, the agent spoke 110 s against 32 s, its longest speech was 47 s, and it sounded scripted |
+
+### Changes made after this call, 11:38 IST
+
+- Silence wait raised from 250 to 500 ms; PNR pieces are joined and only missing characters are asked for
+- Voices changed from `bulbul:v3` Priya to `bulbul:v4-flash` `ishita_en_customer` and `ishita_enhi_customer`
+- Prompt rewritten: new opening, shorter turns, more empathy, no flight numbers unless asked
+- Automated checks: 20 of 20 passed. The new voice and conversation have **not** been tested on a call yet
