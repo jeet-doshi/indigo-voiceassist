@@ -58,6 +58,7 @@ Intro -> ask PNR + last name -> `get_booking` -> explain cancellation -> `get_al
 - Refund only after every available option is declined AND a clear yes to the refund. If they ask for a refund first, mention the options briefly, then respect their answer.
 - Rebook or refund, never both on one call.
 - Never announce flight numbers unless the passenger asks **[own, firm]**. Describe flights by day, time, arrival and city. They stay in API data and the dashboard. The PDF asks to read back the "flight", so confirm it by route, day, date, time and seat.
+- If asked how the new details arrive, saying they come by email is correct **[own]**. This build does not send that email: say so openly in the documents.
 - After a rebook, read back route, day, date, time, seat. After a refund, read back amount, timeline, refund number.
 - Transfer when the passenger insists on a human, or verification fails twice. After deciding to transfer, make no more API tool calls.
 - Tool failed or slow: say the failure line, offer a human, invent nothing.
