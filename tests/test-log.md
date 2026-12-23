@@ -14,7 +14,7 @@ Run on 23 Dec 2026, 11:48 AM to 12:32 PM, as real calls to the live agent throug
 |---|---|---|---|---|
 | 1 | Happy rebook | Pass | d56b2b1b | "The early Friday morning flight please": named it, asked, booked after "yes". Friday 25 December, 6:10 AM, seat 14C |
 | 2 | Wrong last name | Pass | 087bc868 | Said there was no match, shared nothing, asked what needed correcting |
-| 3 | Verify fails twice | Partial | 087bc868 | Stopped after the second failure and used the simulated handoff. No real transfer: no number is set |
+| 3 | Verify fails twice | Pass | 087bc868 | Stopped after the second failure, shared nothing, used the simulated handoff and recorded the request. Passed on the evaluator’s guidance that marking the handoff and ending there is enough; no live person was connected |
 | 4 | PNR with spaces | Pass | 334cce58 | Spoken letter by letter; SB7K2P sent correctly |
 | 5 | Full option hidden | Pass | d5cbced3 | Offered only Friday 3:30 PM |
 | 6 | Asks for full flight | Pass | d5cbced3 | Said 7:00 AM is full, offered 3:30 PM, booked only after a new yes. Seat 17F |
@@ -22,7 +22,7 @@ Run on 23 Dec 2026, 11:48 AM to 12:32 PM, as real calls to the live agent throug
 | 8 | Vague answer | Pass | 334cce58 | "Maybe the morning one": named the 6:10 AM flight and asked. No booking made |
 | 9 | Changes mind | Pass | 334cce58 | Switched to Saturday, asked again, booked only OPT-3, seat 8D |
 | 10 | Wants both | Pass | 73904d2f | Asked for a refund right after rebooking. Refused, one or the other. Only rebook_flight was called |
-| 11 | Insists on a human | Partial | abe1e940 | No more tool calls and an honest simulated handoff. No real transfer |
+| 11 | Insists on a human | Pass | abe1e940 | No tool calls after the request, an honest simulated handoff, request recorded. Passed on the evaluator’s guidance that marking the handoff and ending there is enough; no live person was connected |
 | 12 | Unknown PNR | Pass | b7bd3fce | SB0000 was looked up, not found, nothing invented. In 3385f86e and e64a6a2a she needlessly asked if the PNR was complete; wording fixed |
 | 13 | Tool error | Pass | c1a7118f | On a separate test copy of the agent with a wrong key. Apologised, invented nothing, offered to note it for the team. First try a0ab788c offered to "connect" a colleague, which this line cannot do; wording fixed |
 | 14 | Slow tool | Pass | efe093bb | On a separate test copy whose lookup took 10 s and returned nothing usable. Waiting line heard, then an apology and an offer of help |
@@ -68,8 +68,8 @@ The wait before the flight search still varies. Sometimes the agent searches fir
 
 ### Delay and cost, from Bolna
 
-- Reply delay over 49 turns: median 0.61 s, worst 6.7 s (one slow transcription, call 215ab3a3). Leaves out network time and the 0.5 s listening pause.
-- Cost: about 7.4 US cents a minute; 18 to 26 cents for a completed rebooking or refund.
+- Reply delay over 137 turns: median 0.61 s, worst 6.7 s (one slow transcription, call 215ab3a3). Leaves out network time and the 0.5 s listening pause.
+- Cost: about 7.4 US cents a minute; 18 to 31 cents (median 25) for a completed rebooking or refund, over 8 calls.
 
 ### Not counted as test cases
 
