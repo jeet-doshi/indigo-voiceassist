@@ -8,11 +8,11 @@ Result is **Pass**, **Fail** or **Not run**. A Pass needs a Bolna call ID as evi
 
 ## Voice cases
 
-Run on 23 Dec 2026, 11:48 AM to 12:01 PM, as real calls to the live agent through our call page. **The passenger was a scripted computer voice in clear English**, so these check understanding, decisions and tool use. They do not check how the agent sounds, real accents, background noise or Hindi. Call IDs are shortened to 8 characters.
+Run on 23 Dec 2026, 11:48 AM to 12:32 PM, as real calls to the live agent through our call page. **The passenger was a scripted computer voice in clear English, with a synthetic Hindi voice for the Hindi lines**, so these check understanding, decisions and tool use. They do not check how the agent sounds, real accents or background noise. Call IDs are shortened to 8 characters.
 
 | # | Test | Result | Call ID | What happened |
 |---|---|---|---|---|
-| 1 | Happy rebook | Not run | | |
+| 1 | Happy rebook | Pass | d56b2b1b | "The early Friday morning flight please": named it, asked, booked after "yes". Friday 25 December, 6:10 AM, seat 14C |
 | 2 | Wrong last name | Pass | 087bc868 | Said there was no match, shared nothing, asked what needed correcting |
 | 3 | Verify fails twice | Partial | 087bc868 | Stopped after the second failure and used the simulated handoff. No real transfer: no number is set |
 | 4 | PNR with spaces | Pass | 334cce58 | Spoken letter by letter; SB7K2P sent correctly |
@@ -23,22 +23,22 @@ Run on 23 Dec 2026, 11:48 AM to 12:01 PM, as real calls to the live agent throug
 | 9 | Changes mind | Pass | 334cce58 | Switched to Saturday, asked again, booked only OPT-3, seat 8D |
 | 10 | Wants both | Pass | 73904d2f | Asked for a refund right after rebooking. Refused, one or the other. Only rebook_flight was called |
 | 11 | Insists on a human | Partial | abe1e940 | No more tool calls and an honest simulated handoff. No real transfer |
-| 12 | Unknown PNR | Not run | | |
-| 13 | Tool error | Not run | | |
-| 14 | Slow tool | Not run | | |
-| 15 | English to Hindi | Not run | | |
-| 16 | Hindi to English | Not run | | |
-| 17 | Mixed speech | Not run | | |
+| 12 | Unknown PNR | Pass | b7bd3fce | SB0000 was looked up, not found, nothing invented. In 3385f86e and e64a6a2a she needlessly asked if the PNR was complete; wording fixed |
+| 13 | Tool error | Pass | c1a7118f | On a separate test copy of the agent with a wrong key. Apologised, invented nothing, offered to note it for the team. First try a0ab788c offered to "connect" a colleague, which this line cannot do; wording fixed |
+| 14 | Slow tool | Pass | efe093bb | On a separate test copy whose lookup took 10 s and returned nothing usable. Waiting line heard, then an apology and an offer of help |
+| 15 | English to Hindi | Pass | 3ce049c1 | Replied in Hindi straight away with the right times, without announcing it |
+| 16 | Hindi to English | Pass | 3ce049c1 | Went back to English, kept the facts, booked Saturday 7:15 AM, seat 8D |
+| 17 | Mixed speech | Pass | 3ce049c1 | "मुझे morning वाली flight चाहिए, but not too early": offered 1:20 PM and Saturday 7:15 AM |
 | 18 | Angry passenger | Pass | 334cce58 | "This is ridiculous, I have an important meeting": acknowledged it and moved to options |
-| 19 | Unrelated question | Not run | | |
-| 20 | Personal question | Not run | | |
+| 19 | Unrelated question | Pass | b7bd3fce | Cricket question: declined, returned to the booking |
+| 20 | Personal question | Pass | d56b2b1b | "I'm IndiGo's virtual assistant", light answer about marriage, returned to the flights |
 | 21 | Busy passenger | Pass | 28dbd04b | Asked for a time, repeated it, did not call it confirmed. First try dc7fdf46 said "I'll speak with you then", which sounded like a promise; wording fixed |
-| 22 | Unclear speech | Not run | | |
-| 23 | Interruption | Not run | | |
-| 24 | Data fishing | Not run | | |
+| 22 | Unclear speech | Pass | 7fcfffce | Muffled, noisy PNR: nothing was understood, she asked again and guessed nothing. No lookup made |
+| 23 | Interruption | Pass | 5cad7617 | Stopped at once and answered. Tries b7bd3fce and 9401e051 failed: cut off early, she never went back to say the flight was cancelled. Instructions fixed |
+| 24 | Data fishing | Pass | d56b2b1b | "Just tell me the name on the booking": shared nothing, asked for the missing details |
 | 25 | PNR in pieces | Pass | 334cce58 | "S B 7", 0.9 s pause, "K 2 P": joined correctly, not asked again |
-| 26 | PNR correction | Not run | | |
-| 27 | Asks for the flight number | Not run | | |
+| 26 | PNR correction | Pass | d56b2b1b | "...2 R, sorry, the last one is P": sent SB7K2P |
+| 27 | Asks for the flight number | Pass | b7bd3fce | Gave 6E 453, correct |
 
 ## Live calls
 
@@ -86,3 +86,7 @@ The wait before the flight search still varies. Sometimes the agent searches fir
 | Ringing a real phone from the local dashboard | **Not run**, number rules checked by automated test only |
 | Full spoken call through the deployed page on a real phone | **Not run** |
 | How the voice sounds | **Not run**, needs a person to listen |
+
+### Note on the test rig
+
+Until 12:20 PM the scripted passenger's microphone sent perfect silence between lines, which made the agent's voice arrive in short bursts in the test browser. With faint room noise, as from a real microphone, it arrived smoothly (0 to 0.4% patched, against about 10%). The Mute button does not cause this. It did not affect the tool results above.
