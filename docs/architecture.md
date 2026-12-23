@@ -35,8 +35,7 @@ flowchart LR
 | Page or route | Protection |
 |---|---|
 | Dashboard, transcripts, recordings | Open to anyone with the link, view only. Phone numbers are masked. Test passengers only |
-| Placing phone calls | +91 mobiles only, 10 a day when hosted. A Bolna trial rings verified numbers only |
-| Changing settings | Refused when hosted; local version only |
+| Placing phone calls, changing settings | Refused when hosted; local version only |
 | Starting a web call | Open, with a daily limit on calls (`MAX_CALLS_PER_DAY`) |
 | API keys | Vercel settings only, never sent to the browser |
 | Local version | Reachable only from the same computer |

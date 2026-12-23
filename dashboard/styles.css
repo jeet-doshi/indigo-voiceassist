@@ -11,6 +11,7 @@ h1 { font-size:23px; line-height:1.25; margin:0; } h2 { font-size:19px; margin:0
 p { margin:0 0 8px; } .muted { color:var(--muted); } section { margin-bottom:34px; } footer { padding-bottom:28px; }
 button, input, select { font:inherit; } button, .button { cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:7px; text-decoration:none; }
 .primary { background:var(--brand); border-color:var(--brand); color:#fff; } input:not([type=checkbox]), select { padding:8px 11px; border:1px solid #9aa5ba; border-radius:7px; background:#fff; color:var(--ink); }
+.try { display:flex; justify-content:space-between; align-items:center; gap:12px 24px; flex-wrap:wrap; } .try p { margin:0 0 4px; }
 :focus-visible { outline:3px solid #7f9ff5; outline-offset:2px; }
 .banner { background:#fff3dc; color:#5f3a00; border:1px solid #edcf95; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
 .card, .kpis, .scroll, #detail { background:var(--card); border:1px solid var(--line); border-radius:10px; } .card { padding:18px; }

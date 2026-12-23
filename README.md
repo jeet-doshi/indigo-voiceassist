@@ -35,7 +35,7 @@ You need [Node.js](https://nodejs.org) 22 or newer. There is nothing to install.
    npx vercel deploy --prod
    ```
 
-Anyone with the link can view the dashboard and make a web call. They can also ask for a call on a +91 mobile, but a Bolna trial account only rings numbers verified in it. `MAX_CALLS_PER_DAY` (60) and `MAX_PHONE_CALLS_PER_DAY` (10) limit calls. Changing settings works only on the local version.
+Anyone with the link can view the dashboard and make a web call. `MAX_CALLS_PER_DAY` limits calls. Placing phone calls and changing settings work only on the local version.
 
 ## Check it
 
