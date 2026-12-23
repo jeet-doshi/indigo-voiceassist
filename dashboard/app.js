@@ -128,9 +128,8 @@ function render() {
     chart('Airline system requests', s.api.total ? [['Worked', s.api.total - s.api.failures - s.api.handled], ['No match or full', s.api.handled], ['Failed', s.api.failures]] : []),
   );
 
-  for (const n of $('call-form').querySelectorAll('input, button')) n.disabled = data.hosted;
-  if (data.hosted) $('call-result').textContent = 'Phone calls can only be started from the owner\'s computer. Use Open call page to talk to the agent here.';
-  else showCall();
+  showCall();
+  $('switch-card').hidden = data.hosted;
   $('outbound').checked = data.outboundEnabled; $('outbound').disabled = !data.canSave;
   $('outbound-note').textContent = data.canSave ? 'This does not affect web calls or calls started inside Bolna.' : 'This setting can only be changed from the local dashboard.';
   const who = (c) => c.passenger?.name || 'Unverified passenger';
@@ -175,7 +174,7 @@ $('outbound').onchange = async (e) => { try { await api('/api/outbound', { enabl
 $('call-form').onsubmit = async (e) => {
   e.preventDefault();
   const button = e.target.querySelector('button'); button.disabled = true;
-  try { testCall = (await api('/api/calls', { phone: $('phone').value })).id; $('call-result').textContent = 'Calling now. Answer the phone.'; load(); }
+  try { testCall = (await api('/api/calls', { phone: $('phone').value })).id; $('call-result').textContent = 'Calling you now. Please answer your phone.'; load(); }
   catch (err) { $('call-result').textContent = err.message; }
   button.disabled = false;
 };

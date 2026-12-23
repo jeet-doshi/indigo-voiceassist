@@ -11,13 +11,26 @@
   <div><h1>Indigo VoiceAssist</h1><p id="freshness" role="status">Loading calls</p></div>
   <div class="actions">
     <div class="toggle" role="group" aria-label="Data source"><button id="show-live" aria-pressed="true">Live calls</button><button id="show-demo" aria-pressed="false">Demo data</button></div>
-    <a class="button" href="/call" target="_blank" rel="noopener">Open call page</a>
   </div>
 </div>
-<nav class="wrap tabs" aria-label="Sections"><a href="#overview">Overview</a><a href="#calls-section">Calls</a><a href="#operations">Operations</a><a href="#analytics">Analytics</a></nav>
+<nav class="wrap tabs" aria-label="Sections"><a href="#try">Try a call</a><a href="#overview">Overview</a><a href="#calls-section">Calls</a><a href="#operations">Operations</a><a href="#analytics">Analytics</a></nav>
 </header>
 <main class="wrap">
   <p id="banner" class="banner" hidden></p>
+  <section id="try" aria-labelledby="try-title">
+    <h2 id="try-title">Try the voice agent</h2>
+    <p>Two ways to test a call. When she asks, use <strong>PNR S B 7 K 2 P</strong> and <strong>last name Sharma</strong>. This is a made-up booking.</p>
+    <div class="ops">
+      <div class="card"><h3>Option 1: Get a call on your mobile</h3>
+        <form id="call-form"><label for="phone">Your 10-digit Indian mobile number</label>
+          <div class="row"><span class="prefix">+91</span><input id="phone" type="tel" inputmode="numeric" placeholder="98765 43210" maxlength="14" autocomplete="off" required><button class="primary">Call me</button></div>
+          <p id="call-result" role="status"></p></form>
+        <p class="muted">Our trial phone line only rings numbers verified with it. If yours does not ring, use option 2.</p></div>
+      <div class="card"><h3>Option 2: Talk in your browser</h3>
+        <p>Opens our mock phone. Press Start call, allow the microphone and speak. Works for everyone, no number needed.</p>
+        <a class="button primary" href="/call" target="_blank" rel="noopener">Open the mock phone</a></div>
+    </div>
+  </section>
   <section id="overview" aria-label="Overview"><dl id="kpis" class="kpis"></dl></section>
 
   <section id="calls-section">
@@ -37,11 +50,7 @@
     <h2>Operations</h2>
     <div class="ops">
       <div class="card"><h3>Agent status</h3><ul id="health" class="plain"><li class="muted">Checking</li></ul><dl id="agent" class="facts"></dl></div>
-      <div class="card"><h3>Ring a phone for a test call</h3>
-        <form id="call-form"><label for="phone">10-digit Indian mobile number</label>
-          <div class="row"><span class="prefix">+91</span><input id="phone" type="tel" inputmode="numeric" placeholder="98765 43210" maxlength="14" autocomplete="off" required><button class="primary">Call</button></div>
-          <p id="call-result" role="status" class="muted"></p></form>
-        <p class="muted">On a Bolna trial, only numbers you have verified in Bolna can be called.</p>
+      <div class="card" id="switch-card"><h3>Phone calls</h3>
         <label class="switch"><input id="outbound" type="checkbox"> Allow calls from this dashboard</label>
         <p class="muted" id="outbound-note">This does not affect web calls or calls started inside Bolna.</p></div>
       <div class="card"><h3>Rebookings and refunds</h3><ul id="actions" class="plain"></ul></div>

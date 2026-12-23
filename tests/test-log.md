@@ -2,9 +2,9 @@
 
 Result is **Pass**, **Fail** or **Not run**. A Pass needs a Bolna call ID as evidence. Failures stay in the log, with the fix and a new row for the retest.
 
-## Automated checks, 23 Dec 2026, 12:01 PM IST
+## Automated checks, 23 Dec 2026, 1:11 PM IST
 
-`npm test`: 29 of 29 passed (rerun after sign-in was removed). They cover the live airline API (rebook, refund, wrong name, unknown PNR, full flight, wrong key), agent settings and rules, dashboard calculations, and who can reach what on the hosted version.
+`npm test`: 30 of 30 passed (rerun after the dashboard calling options were added). They cover the live airline API (rebook, refund, wrong name, unknown PNR, full flight, wrong key), agent settings and rules, dashboard calculations, and who can reach what on the hosted version.
 
 ## Voice cases
 
@@ -84,6 +84,11 @@ d3348eac, 227 s, SB7K2P, Sharma. Rebooked to Friday 25 December, 6:10 AM, seat 1
 | Asked "are you an AI" | Pass | "Yes, I'm IndiGo's virtual assistant" |
 | Asked how the new details will arrive | **Fail** | Promised them by email and phone. No airline system response said that. Not fixed yet |
 
+### Changed after the calls above, 1:12 PM IST
+
+- Opening is now "Hello! This is Meera from IndiGo, calling about your recent booking. Do you have your PNR handy?" All voice cases above used the earlier opening. **Not run** as a voice call since.
+- The hosted dashboard now offers a call to a +91 mobile, or the browser call. Number rules and daily limits are checked automatically. A real phone ringing is **not run**; a Bolna trial rings verified numbers only.
+
 ### Not counted as test cases
 
 58378ccf and 201acf09 (test microphone was silent), 10187d18 and cd5c93f9 (call page checks that never connected, shown as failed calls in the dashboard).
@@ -96,7 +101,7 @@ d3348eac, 227 s, SB7K2P, Sharma. Rebooked to Friday 25 December, 6:10 AM, seat 1
 | Microphone blocked | Pass, clear message |
 | Start, end and result screen, local call page | Pass |
 | Deployed page loads and issues a call session | Pass |
-| Ringing a real phone from the local dashboard | **Not run**, number rules checked by automated test only |
+| Ringing a real phone from the dashboard | **Not run**, number rules checked by automated test only |
 | Full spoken call through the deployed page on a real phone | **Not run** |
 | How the voice sounds | **Not run**, needs a person to listen |
 

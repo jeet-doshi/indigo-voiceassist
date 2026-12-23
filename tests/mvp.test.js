@@ -104,7 +104,7 @@ test('Voice: support voices, listening wait, model and temperature', () => {
   assert.deepEqual([LLM.model, LLM.temperature], ['gpt-4.1', 0.2]);
 });
 test('Opening: agreed words, once, with nothing revealed', () => {
-  assert.equal(WELCOME.en, "Hello! I'm calling from IndiGo regarding a recent booking. Am I speaking with the passenger?");
+  assert.equal(WELCOME.en, "Hello! This is Meera from IndiGo, calling about your recent booking. Do you have your PNR handy?");
   assert.equal(buildAgentPayload({ mesaKey: 'k' }).agent_config.agent_welcome_message, WELCOME.en);
   assert.doesNotMatch(WELCOME.en, /cancel|virtual|AI\b|good time/i);
 });

@@ -4,8 +4,8 @@ export const AGENT_NAME = 'Indigo VoiceAssist';
 
 // Spoken by Bolna as soon as the call connects. The prompt tells the agent not to repeat it.
 export const WELCOME = {
-  en: "Hello! I'm calling from IndiGo regarding a recent booking. Am I speaking with the passenger?",
-  hi: 'नमस्ते! मैं IndiGo से आपकी एक बुकिंग के बारे में कॉल कर रही हूँ। क्या मेरी बात पैसेंजर से हो रही है?',
+  en: "Hello! This is Meera from IndiGo, calling about your recent booking. Do you have your PNR handy?",
+  hi: 'नमस्ते! मैं IndiGo से मीरा बोल रही हूँ, आपकी हाल की बुकिंग के बारे में। क्या आपका PNR आपके पास है?',
 };
 
 export const LLM = { provider: 'openai', model: 'gpt-4.1', temperature: 0.2, max_tokens: 250 };

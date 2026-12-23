@@ -50,7 +50,7 @@ Intro -> ask PNR + last name -> `get_booking` -> explain cancellation -> `get_al
 
 ### Must do
 
-- Opening, fixed by the owner: "Hello! I'm calling from IndiGo regarding a recent booking. Am I speaking with the passenger?" Do not say virtual assistant, AI or cancellation there. If asked, be honest about being virtual. Before verification, do not reveal name, flight number, route, date, fare or anything else from the booking.
+- Opening, fixed by the owner: "Hello! This is Meera from IndiGo, calling about your recent booking. Do you have your PNR handy?" Do not say virtual assistant, AI or cancellation there. If asked, be honest about being virtual. Before verification, do not reveal name, flight number, route, date, fare or anything else from the booking.
 - Verify PNR + last name with `get_booking` first.
 - First failed match: ask the passenger to spell both again. Second failure: stop trying and transfer.
 - Offer up to 3 options, only those with `seats_left` above 0.
@@ -130,7 +130,7 @@ Bolna call records and logs -> our server (holds keys) -> dashboard
 Principles:
 
 - Bolna calls the Mesa API directly. No server of ours in the live call: less delay, nothing extra to break.
-- Hosted on Vercel at / (dashboard) and /call (web call), open to anyone with the link so evaluators need no sign-in **[own]**. A daily call limit protects credit. Phone calls and settings changes work only on the local version.
+- Hosted on Vercel at / (dashboard) and /call (web call), open to anyone with the link so evaluators need no sign-in **[own]**. A daily call limit protects credit. The dashboard can also ring a +91 mobile, with its own smaller daily limit **[own]**. Settings changes work only on the local version.
 - The dashboard is separate and read-only. If it breaks, calls still work.
 - The browser never receives an API key. The server hides phone numbers and tokens before sending data to it.
 - The dashboard has no way to rebook or refund. Never add one.
