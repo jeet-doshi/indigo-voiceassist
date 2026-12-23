@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indigo VoiceAssist operations</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Indigo VoiceAssist</h1>
+    <p id="freshness" class="muted" role="status">Loading calls</p>
+  </div>
+  <nav aria-label="Data source">
+    <button id="show-live" aria-pressed="true">Live calls</button>
+    <button id="show-demo" aria-pressed="false">Demo data</button>
+  </nav>
+</header>
+<main>
+  <p id="banner" class="banner" hidden></p>
+  <section aria-label="Overview"><dl id="kpis" class="kpis"></dl></section>
+
+  <section class="split">
+    <div>
+      <h2>Calls</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Started</th><th>Passenger</th><th>Outcome</th><th>Status</th><th class="num">Length</th><th class="num">Reply delay</th></tr></thead>
+        <tbody id="calls"></tbody>
+      </table></div>
+    </div>
+    <aside id="detail" aria-live="polite"><h2>Call details</h2><p class="muted">Select a call to see its transcript, airline system activity and handoff brief.</p></aside>
+  </section>
+
+  <section>
+    <h2>Analytics</h2>
+    <p class="muted">Outcomes and airline system results come from real API responses. Language, mood and escalation reason are AI estimates from the transcript.</p>
+    <div id="charts" class="charts"></div>
+  </section>
+
+  <section>
+    <h2>Operations</h2>
+    <div class="ops">
+      <div>
+        <h3>Place a call</h3>
+        <form id="call-form">
+          <label for="phone">Passenger phone, with country code</label>
+          <div class="row"><input id="phone" type="tel" placeholder="+91 98765 43210" autocomplete="off" required><button class="primary">Call passenger</button></div>
+          <p id="call-result" role="status" class="muted"></p>
+        </form>
+        <label class="switch"><input id="outbound" type="checkbox"> Allow calls from this dashboard</label>
+        <p class="muted">This switch does not affect web calls or calls started inside Bolna.</p>
+        <h3>System health</h3>
+        <ul id="health" class="plain"><li class="muted">Checking</li></ul>
+      </div>
+      <div><h3>Callback requests</h3><ul id="callbacks" class="plain"></ul></div>
+      <div><h3>Handoff briefs</h3><ul id="briefs" class="plain"></ul></div>
+      <div><h3>Errors</h3><ul id="errors" class="plain"></ul></div>
+    </div>
+  </section>
+</main>
+<footer class="muted">Built for a Mesa School assessment using mock airline data. Not affiliated with IndiGo.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

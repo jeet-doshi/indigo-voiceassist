@@ -1,0 +1,711 @@
+[
+ {
+  "execution": {
+   "id": "demo-1",
+   "created_at": "2026-12-23T03:14:00Z",
+   "status": "completed",
+   "conversation_duration": 128,
+   "total_cost": 9.1,
+   "termination_reason": "agent_ended_call",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000011"
+   },
+   "transcript": "assistant: Hello, this is Meera from IndiGo.\nuser: S B 7 K 2 P, Sharma.\nassistant: Shall I book option 1 for you?\nuser: Yes please.",
+   "summary": "Passenger verified and moved to 6E 453.",
+   "latency_data": {
+    "transcriber": {
+     "turns": [
+      {
+       "turn": 1,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 90
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 85
+        }
+       ]
+      },
+      {
+       "turn": 3,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 95
+        }
+       ]
+      }
+     ]
+    },
+    "llm": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 620
+      },
+      {
+       "turn": 2,
+       "time_to_first_token": 710
+      },
+      {
+       "turn": 3,
+       "time_to_first_token": 980
+      }
+     ]
+    },
+    "synthesizer": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 310
+      },
+      {
+       "turn": 2,
+       "time_to_first_token": 290
+      },
+      {
+       "turn": 3,
+       "time_to_first_token": 330
+      }
+     ]
+    }
+   },
+   "extracted_data": {
+    "Passenger Insights": {
+     "Language": {
+      "objective": "english"
+     },
+     "Sentiment": {
+      "objective": "neutral"
+     },
+     "Escalation Reason": {
+      "objective": "none"
+     },
+     "Callback Time": {
+      "subjective": "none"
+     },
+     "Main Complaint": {
+      "subjective": "none"
+     },
+     "Handoff Brief": {
+      "subjective": "none"
+     }
+    }
+   }
+  },
+  "logs": [
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_booking",
+    "data": "{\"pnr\":\"SB7K2P\",\"passenger_name\":\"Neha Sharma\",\"flight\":{\"number\":\"6E 451\",\"from\":\"DEL\",\"to\":\"BLR\"}}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_alternative_flights",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_alternative_flights",
+    "data": "{\"options\":[]}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "rebook_flight",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "rebook_flight",
+    "data": "{\"rebooked\":true,\"new_flight\":\"6E 453\",\"date\":\"2026-12-25\",\"departure\":\"06:10\",\"seat\":\"14C\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   }
+  ]
+ },
+ {
+  "execution": {
+   "id": "demo-2",
+   "created_at": "2026-12-23T03:18:00Z",
+   "status": "completed",
+   "conversation_duration": 174,
+   "total_cost": 12.4,
+   "termination_reason": "agent_ended_call",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000012"
+   },
+   "transcript": "user: Mujhe family function mein jaana tha.\nassistant: Shall I go ahead with a full refund?\nuser: Haan, kar do.",
+   "summary": "Passenger declined both options and took a refund.",
+   "latency_data": {
+    "transcriber": {
+     "turns": [
+      {
+       "turn": 1,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 88
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 92
+        }
+       ]
+      }
+     ]
+    },
+    "llm": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 690
+      },
+      {
+       "turn": 2,
+       "time_to_first_token": 840
+      }
+     ]
+    },
+    "synthesizer": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 340
+      },
+      {
+       "turn": 2,
+       "time_to_first_token": 360
+      }
+     ]
+    }
+   },
+   "extracted_data": {
+    "Passenger Insights": {
+     "Language": {
+      "objective": "mixed"
+     },
+     "Sentiment": {
+      "objective": "frustrated"
+     },
+     "Escalation Reason": {
+      "objective": "none"
+     },
+     "Callback Time": {
+      "subjective": "none"
+     },
+     "Main Complaint": {
+      "subjective": "Will miss a family function"
+     },
+     "Handoff Brief": {
+      "subjective": "none"
+     }
+    }
+   }
+  },
+  "logs": [
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_booking",
+    "data": "{\"pnr\":\"SB3D6W\",\"passenger_name\":\"Partha Das\",\"flight\":{\"number\":\"6E 610\",\"from\":\"CCU\",\"to\":\"DEL\"}}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_alternative_flights",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_alternative_flights",
+    "data": "{\"options\":[]}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "refund_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "refund_booking",
+    "data": "{\"refunded\":true,\"refund_id\":\"RF-9698\",\"amount_inr\":8120}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   }
+  ]
+ },
+ {
+  "execution": {
+   "id": "demo-3",
+   "created_at": "2026-12-23T04:22:00Z",
+   "status": "completed",
+   "conversation_duration": 71,
+   "total_cost": 5.2,
+   "termination_reason": "call_transferred",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000013"
+   },
+   "transcript": "user: Kumar.\nassistant: Those details did not match.",
+   "summary": "Verification failed twice and the call was transferred.",
+   "latency_data": {
+    "transcriber": {
+     "turns": [
+      {
+       "turn": 1,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 91
+        }
+       ]
+      }
+     ]
+    },
+    "llm": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 650
+      }
+     ]
+    },
+    "synthesizer": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 300
+      }
+     ]
+    }
+   },
+   "extracted_data": {
+    "Passenger Insights": {
+     "Language": {
+      "objective": "english"
+     },
+     "Sentiment": {
+      "objective": "angry"
+     },
+     "Escalation Reason": {
+      "objective": "verification_failed"
+     },
+     "Callback Time": {
+      "subjective": "none"
+     },
+     "Main Complaint": {
+      "subjective": "Details did not match twice"
+     },
+     "Handoff Brief": {
+      "subjective": "Not verified: booking reference and last name failed twice. English, angry about repeating details. No options offered. Needs identity checked by a person."
+     }
+    }
+   }
+  },
+  "logs": [
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_booking",
+    "data": "{\"error\":\"BOOKING_NOT_FOUND\",\"message\":\"The PNR and last name do not match a booking.\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_booking",
+    "data": "{\"error\":\"BOOKING_NOT_FOUND\",\"message\":\"The PNR and last name do not match a booking.\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "transfer_call",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "transfer_call",
+    "data": "{\"status\":\"ok\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   }
+  ]
+ },
+ {
+  "execution": {
+   "id": "demo-4",
+   "created_at": "2026-12-23T04:26:00Z",
+   "status": "completed",
+   "conversation_duration": 38,
+   "total_cost": 2.9,
+   "termination_reason": "agent_ended_call",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000014"
+   },
+   "transcript": "user: Main abhi drive kar raha hoon.\nassistant: Kis samay call karna theek rahega?",
+   "summary": "Passenger was driving and asked for a call back.",
+   "latency_data": {
+    "transcriber": {
+     "turns": [
+      {
+       "turn": 1,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 87
+        }
+       ]
+      }
+     ]
+    },
+    "llm": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 600
+      }
+     ]
+    },
+    "synthesizer": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 350
+      }
+     ]
+    }
+   },
+   "extracted_data": {
+    "Passenger Insights": {
+     "Language": {
+      "objective": "hindi"
+     },
+     "Sentiment": {
+      "objective": "neutral"
+     },
+     "Escalation Reason": {
+      "objective": "none"
+     },
+     "Callback Time": {
+      "subjective": "Today, 6:00 PM"
+     },
+     "Main Complaint": {
+      "subjective": "none"
+     },
+     "Handoff Brief": {
+      "subjective": "none"
+     }
+    }
+   }
+  },
+  "logs": []
+ },
+ {
+  "execution": {
+   "id": "demo-5",
+   "created_at": "2026-12-23T04:30:00Z",
+   "status": "completed",
+   "conversation_duration": 143,
+   "total_cost": 10,
+   "termination_reason": "agent_ended_call",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000015"
+   },
+   "transcript": "user: 7 AM wali flight chahiye.\nassistant: Woh flight full hai.",
+   "summary": "First option was full. Passenger moved to 6E 225.",
+   "latency_data": {
+    "transcriber": {
+     "turns": [
+      {
+       "turn": 1,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 94
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 89
+        }
+       ]
+      }
+     ]
+    },
+    "llm": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 760
+      },
+      {
+       "turn": 2,
+       "time_to_first_token": 1240
+      }
+     ]
+    },
+    "synthesizer": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 355
+      },
+      {
+       "turn": 2,
+       "time_to_first_token": 340
+      }
+     ]
+    }
+   },
+   "extracted_data": {
+    "Passenger Insights": {
+     "Language": {
+      "objective": "hindi"
+     },
+     "Sentiment": {
+      "objective": "positive"
+     },
+     "Escalation Reason": {
+      "objective": "none"
+     },
+     "Callback Time": {
+      "subjective": "none"
+     },
+     "Main Complaint": {
+      "subjective": "none"
+     },
+     "Handoff Brief": {
+      "subjective": "none"
+     }
+    }
+   }
+  },
+  "logs": [
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_booking",
+    "data": "{\"pnr\":\"SB8M4Q\",\"passenger_name\":\"Vivek Gupta\",\"flight\":{\"number\":\"6E 221\",\"from\":\"BOM\",\"to\":\"HYD\"}}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_alternative_flights",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_alternative_flights",
+    "data": "{\"options\":[]}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "rebook_flight",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "rebook_flight",
+    "data": "{\"error\":\"OPTION_FULL\",\"message\":\"Sorry, 6E 223 is now full.\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   },
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "rebook_flight",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "rebook_flight",
+    "data": "{\"rebooked\":true,\"new_flight\":\"6E 225\",\"date\":\"2026-12-25\",\"departure\":\"15:30\",\"seat\":\"17F\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   }
+  ]
+ },
+ {
+  "execution": {
+   "id": "demo-6",
+   "created_at": "2026-12-23T05:34:00Z",
+   "status": "completed",
+   "conversation_duration": 52,
+   "total_cost": 3.8,
+   "termination_reason": "agent_ended_call",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000016"
+   },
+   "transcript": "assistant: I am not able to reach our booking system right now.",
+   "summary": "Booking system error. Passenger was offered a colleague.",
+   "latency_data": {
+    "transcriber": {
+     "turns": [
+      {
+       "turn": 1,
+       "turn_latency": [
+        {
+         "audio_to_text_latency": 90
+        }
+       ]
+      }
+     ]
+    },
+    "llm": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 640
+      }
+     ]
+    },
+    "synthesizer": {
+     "turns": [
+      {
+       "turn": 1,
+       "time_to_first_token": 320
+      }
+     ]
+    }
+   },
+   "extracted_data": {
+    "Passenger Insights": {
+     "Language": {
+      "objective": "english"
+     },
+     "Sentiment": {
+      "objective": "frustrated"
+     },
+     "Escalation Reason": {
+      "objective": "system_error"
+     },
+     "Callback Time": {
+      "subjective": "none"
+     },
+     "Main Complaint": {
+      "subjective": "none"
+     },
+     "Handoff Brief": {
+      "subjective": "Not verified because the booking system did not respond. Calm but annoyed. Needs options read by a person."
+     }
+    }
+   }
+  },
+  "logs": [
+   {
+    "component": "function_call",
+    "type": "request",
+    "tool_name": "get_booking",
+    "data": "{}",
+    "created_at": "2026-12-23 05:00:00"
+   },
+   {
+    "component": "function_call",
+    "type": "response",
+    "tool_name": "get_booking",
+    "data": "{\"error\":\"UNAUTHORIZED\",\"message\":\"Missing or wrong API key.\"}",
+    "latency": 0.31,
+    "created_at": "2026-12-23 05:00:01"
+   }
+  ]
+ },
+ {
+  "execution": {
+   "id": "demo-7",
+   "created_at": "2026-12-23T05:38:00Z",
+   "status": "no-answer",
+   "conversation_duration": 0,
+   "total_cost": 0,
+   "termination_reason": "no_answer",
+   "telephony_data": {
+    "call_type": "outbound",
+    "to_number": "+910000000017"
+   },
+   "extracted_data": null
+  },
+  "logs": null
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "rebook_flight",
+  "description": "Use this only after the caller has chosen one option from get_alternative_flights and said a clear yes. If the option is full, offer the other options the response lists.",
+  "pre_call_message": "Great choice. I am moving you to that flight now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Same PNR as in get_booking."
+      },
+      "option_id": {
+        "type": "string",
+        "description": "Option the caller chose, for example OPT-1."
+      }
+    },
+    "required": [
+      "pnr",
+      "option_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s",
+      "option_id": "%(option_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+    "api_token": "Bearer <MESA_API_KEY>",
+    "headers": {}
+  }
+}

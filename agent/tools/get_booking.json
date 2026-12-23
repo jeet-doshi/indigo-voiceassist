@@ -1,0 +1,33 @@
+{
+  "name": "get_booking",
+  "description": "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. If it returns an error, ask the caller to spell the PNR again.",
+  "pre_call_message": "Thank you. One moment while I pull up your booking.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "6-character PNR, letters and digits, for example SB7K2P. Remove spaces."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Passenger's last name as the caller says it."
+      }
+    },
+    "required": [
+      "pnr",
+      "last_name"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s",
+      "last_name": "%(last_name)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+    "api_token": "Bearer <MESA_API_KEY>",
+    "headers": {}
+  }
+}
