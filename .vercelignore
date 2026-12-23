@@ -1,0 +1,7 @@
+.env
+.env.*
+data
+*.pdf
+*.log
+.claude
+tests

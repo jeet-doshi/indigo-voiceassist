@@ -33,7 +33,7 @@ export const TRANSCRIBER = {
 // Short lines spoken while a tool runs. These replace the assignment's sample lines, which sounded scripted.
 export const WAIT_LINES = {
   get_booking: { en: 'Okay, let me pull that up.', hi: 'ठीक है, मैं अभी देखती हूँ।' },
-  get_alternative_flights: { en: 'Let me check the other flights.', hi: 'मैं दूसरी फ्लाइट्स देखती हूँ।' },
+  get_alternative_flights: { en: 'Just a moment.', hi: 'बस एक सेकंड।' },
   rebook_flight: { en: "Great, I'm booking that for you now.", hi: 'जी, मैं अभी बुक कर देती हूँ।' },
   refund_booking: { en: 'Sure, let me raise that refund for you.', hi: 'जी, मैं आपका रिफंड शुरू कर देती हूँ।' },
 };

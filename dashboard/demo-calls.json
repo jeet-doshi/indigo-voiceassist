@@ -110,7 +110,7 @@
     "component": "function_call",
     "type": "response",
     "tool_name": "get_booking",
-    "data": "{\"pnr\":\"SB7K2P\",\"passenger_name\":\"Neha Sharma\",\"flight\":{\"number\":\"6E 451\",\"from\":\"DEL\",\"to\":\"BLR\"}}",
+    "data": "{\"pnr\":\"SB7K2P\",\"passenger_name\":\"Neha Sharma\",\"flight\":{\"number\":\"6E 451\",\"from\":\"DEL\",\"to\":\"BLR\",\"from_city\":\"Delhi\",\"to_city\":\"Bengaluru\",\"date\":\"2026-12-24\",\"departure\":\"18:40\"}}",
     "latency": 0.31,
     "created_at": "2026-12-23 05:00:01"
    },
@@ -241,7 +241,7 @@
     "component": "function_call",
     "type": "response",
     "tool_name": "get_booking",
-    "data": "{\"pnr\":\"SB3D6W\",\"passenger_name\":\"Partha Das\",\"flight\":{\"number\":\"6E 610\",\"from\":\"CCU\",\"to\":\"DEL\"}}",
+    "data": "{\"pnr\":\"SB3D6W\",\"passenger_name\":\"Partha Das\",\"flight\":{\"number\":\"6E 610\",\"from\":\"CCU\",\"to\":\"DEL\",\"from_city\":\"Kolkata\",\"to_city\":\"Delhi\",\"date\":\"2026-12-24\",\"departure\":\"07:30\"}}",
     "latency": 0.31,
     "created_at": "2026-12-23 05:00:01"
    },
@@ -556,7 +556,7 @@
     "component": "function_call",
     "type": "response",
     "tool_name": "get_booking",
-    "data": "{\"pnr\":\"SB8M4Q\",\"passenger_name\":\"Vivek Gupta\",\"flight\":{\"number\":\"6E 221\",\"from\":\"BOM\",\"to\":\"HYD\"}}",
+    "data": "{\"pnr\":\"SB8M4Q\",\"passenger_name\":\"Vivek Gupta\",\"flight\":{\"number\":\"6E 221\",\"from\":\"BOM\",\"to\":\"HYD\",\"from_city\":\"Mumbai\",\"to_city\":\"Hyderabad\",\"date\":\"2026-12-24\",\"departure\":\"09:15\"}}",
     "latency": 0.31,
     "created_at": "2026-12-23 05:00:01"
    },

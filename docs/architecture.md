@@ -2,37 +2,48 @@
 
 ```mermaid
 flowchart LR
-  P([Passenger]) <-->|phone or web call| B
+  P([Passenger]) -->|opens call page, enters access code| W[Call page]
+  W -->|asks for a call| A[Our server on Vercel, holds the keys]
+  A -->|creates a short-lived call session| B
+  P <-->|live voice, browser or phone| B
   subgraph B[Bolna voice agent]
-    STT[Hearing: Deepgram nova-3] --> LLM[Thinking: GPT-4.1 + prompt] --> TTS[Speaking: Sarvam bulbul v3]
+    STT[Hearing: Deepgram nova-3] --> LLM[Thinking: GPT-4.1 + prompt] --> TTS[Speaking: Sarvam Ishita voices]
   end
-  LLM -->|get_booking, get_alternative_flights| M[(Mesa Sandbox API)]
-  LLM -->|rebook_flight or refund_booking, after a clear yes| M
-  LLM -->|asks for a person, or 2 failed checks| H([Human colleague])
-  B -->|call records and logs| S[Local server, holds the keys]
-  S --> D[Dashboard]
-  D -->|place a call| S
-  S -->|start call| B
+  LLM -->|4 tools: find booking, find flights, rebook, refund| M[(Mesa Sandbox API)]
+  LLM -.->|only if a transfer number is set| H([Human colleague])
+  B -->|call records, logs, recordings| A
+  A -->|after sign-in| D[Operations dashboard]
 ```
 
 | Part | Job | Files |
 |---|---|---|
 | Voice agent | Runs the conversation and calls the airline API directly | `agent/` |
 | Setup script | Creates or updates the agent in Bolna from those files | `scripts/setup-agent.js`, `lib/agent-payload.js` |
-| Local server | Reads call records from Bolna, hides phone numbers, serves the dashboard | `server.js`, `lib/` |
-| Dashboard | Shows calls, analytics, callbacks, handoff briefs, errors | `dashboard/` |
-| Web-call page | Public page where anyone can talk to the agent | `docs/index.html` |
+| Server | Starts calls, reads call records, protects everything | `lib/app.js`, run by `server.js` locally and `api/index.js` on Vercel |
+| Call page | Mobile-friendly page to talk to the agent | `web-call/index.html` |
+| Dashboard | Calls, recordings, operations, analytics | `dashboard/` |
 
 ## Why it is built this way
 
-- **No server of ours inside the live call.** Fewer steps means faster replies and fewer things that can break mid-call.
+- **Our server is not in the live conversation.** It only starts the call. Fewer steps means faster replies and less to break mid-call.
 - **Outcomes come from API responses, not from what the agent said.** A call counts as rebooked only if the airline API returned `rebooked: true`.
 - **The dashboard cannot rebook or refund.** No such route exists, so passenger consent cannot be bypassed there.
 - **No installed packages.** Only Node.js is needed.
 
+## Who can reach what (hosted version)
+
+| Page or route | Protection |
+|---|---|
+| Dashboard, recordings, phone calls | Password, then a signed cookie for 24 hours |
+| Starting a web call | Access code, plus a daily limit on calls (`MAX_CALLS_PER_DAY`) |
+| API keys | Vercel settings only, never sent to the browser |
+| Local version | Reachable only from the same computer, so no password |
+
 ## Known limits
 
 - "Only after a clear yes" and "never both" are enforced by the prompt and tool descriptions, not by code. The Mesa API itself accepts a rebook and a refund for the same booking. The dashboard flags any call where both happened. At scale, a small guard service should sit in front of the two action endpoints.
-- Bolna's docs do not say a human hears the summary on transfer. The brief appears in the dashboard after the call ends, not before the human picks up.
-- Callbacks use Bolna's beta auto-reschedule, on phone calls only. The dashboard says "Pending" unless Bolna reports a scheduled time.
-- Reply delay in the dashboard adds hearing, thinking and speaking time. It leaves out network time and end-of-speech detection, so the passenger's real wait is a little longer.
+- **Human handoff is simulated** until `TRANSFER_PHONE_NUMBER` is set. The agent says it cannot connect the call but has noted the request, and the dashboard lists it with a brief. No live transfer has been tested.
+- **Callbacks** use Bolna's beta auto-reschedule, on phone calls only. A callback asked for on a web call stays "Pending" in the queue; someone must act on it.
+- The hosted dashboard cannot save changes (handled callbacks, the calling switch), because Vercel has no lasting disk. Use the local dashboard for those.
+- The web call is a browser call, not a phone call. Trial Bolna accounts can only phone verified numbers.
+- Reply delay in the dashboard leaves out network time and the 0.5 second listening pause, so the passenger's real wait is longer.

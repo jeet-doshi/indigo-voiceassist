@@ -124,14 +124,15 @@ Passenger (phone or web call)
   Mesa Sandbox API      Human agent
 
 After the call:
-Bolna call records and logs -> local server (holds keys) -> dashboard
+Bolna call records and logs -> our server (holds keys) -> dashboard
 ```
 
 Principles:
 
 - Bolna calls the Mesa API directly. No server of ours in the live call: less delay, nothing extra to break.
+- Hosted on Vercel at /call (access code, daily call limit) and / (password). Codes live in `.env` and Vercel settings only.
 - The dashboard is separate and read-only. If it breaks, calls still work.
-- The browser never receives an API key. The local server hides phone numbers and tokens before sending data to it.
+- The browser never receives an API key. The server hides phone numbers and tokens before sending data to it.
 - The dashboard has no way to rebook or refund. Never add one.
 - Outcomes are read from API responses in the call logs, never from what the agent said.
 - Show only real call data. If a metric is unavailable, show "not available", never a made-up number. Label sentiment as an AI estimate.
@@ -153,18 +154,19 @@ No packages are installed; Node.js 22+ only.
 
 ```
 agent/      prompt, Hindi style, handoff text, config.js (voice, model, timings), tools/*.json
-lib/        agent-payload.js (builds the Bolna request), analyze.js (call record -> dashboard record)
-scripts/    setup-agent.js
-server.js   local server, port 3000, this computer only
-dashboard/  page, plus demo-calls.json (made-up calls, always labelled)
-docs/       architecture.md, index.html (public web-call page), call-config.js (generated, public values only)
-tests/      mvp.test.js, eval-set.md, test-log.md
-data/       local state, not in Git
+lib/        app.js (all routes), auth.js, store.js, bolna.js, agent-payload.js, analyze.js, call-quality.js
+server.js   local entry point, port 3000, this computer only, no password
+api/        index.js, Vercel entry point: dashboard password and call access code required
+web-call/   mobile page to talk to the agent, at /call
+dashboard/  dashboard, sign-in page, demo-calls.json (made-up calls, always labelled)
+scripts/    setup-agent.js, call-report.js
+docs/       architecture.md
+tests/      mvp.test.js, hosted.test.js, eval-set.md, test-log.md
+data/       local state and test helpers, not in Git
 ```
 
 - `npm run check-agent`: build the agent config, send nothing
 - `npm run setup-agent`: create or update the agent in Bolna. Edit files in `agent/`, never the Bolna website, or the next run overwrites it
-- `npm run setup-agent -- --web-domain=<name>.github.io`: also create the public web-call key
 - `npm run call-report`: compare the latest call with the first live call (speaking time, repeats, lookup delay)
 - `npm start`, `npm test`
 

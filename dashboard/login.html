@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in: Indigo VoiceAssist</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login">
+<form id="login" class="card">
+  <h1>Indigo VoiceAssist</h1>
+  <p class="muted">Sign in to see calls and operations.</p>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required autofocus>
+  <button class="primary">Sign in</button>
+  <p id="message" role="alert" class="bad"></p>
+</form>
+<script>
+document.getElementById('login').onsubmit = async (e) => {
+  e.preventDefault();
+  const message = document.getElementById('message'); message.textContent = '';
+  try {
+    const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: document.getElementById('password').value.trim() }) });
+    if (res.ok) location.replace('/'); else message.textContent = (await res.json()).error;
+  } catch { message.textContent = 'Could not reach the server. Please try again.'; }
+};
+</script>
+</body>
+</html>

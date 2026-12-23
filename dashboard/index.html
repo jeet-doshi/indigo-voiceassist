@@ -7,59 +7,57 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Indigo VoiceAssist</h1>
-    <p id="freshness" class="muted" role="status">Loading calls</p>
+<header class="top"><div class="wrap bar-top">
+  <div><h1>Indigo VoiceAssist</h1><p id="freshness" role="status">Loading calls</p></div>
+  <div class="actions">
+    <div class="toggle" role="group" aria-label="Data source"><button id="show-live" aria-pressed="true">Live calls</button><button id="show-demo" aria-pressed="false">Demo data</button></div>
+    <a class="button" href="/call" target="_blank" rel="noopener">Open call page</a>
   </div>
-  <nav aria-label="Data source">
-    <button id="show-live" aria-pressed="true">Live calls</button>
-    <button id="show-demo" aria-pressed="false">Demo data</button>
-  </nav>
+</div>
+<nav class="wrap tabs" aria-label="Sections"><a href="#overview">Overview</a><a href="#calls-section">Calls</a><a href="#operations">Operations</a><a href="#analytics">Analytics</a></nav>
 </header>
-<main>
+<main class="wrap">
   <p id="banner" class="banner" hidden></p>
-  <section aria-label="Overview"><dl id="kpis" class="kpis"></dl></section>
+  <section id="overview" aria-label="Overview"><dl id="kpis" class="kpis"></dl></section>
 
-  <section class="split">
-    <div>
-      <h2>Calls</h2>
+  <section id="calls-section">
+    <div class="head"><h2>Calls</h2>
+      <div class="filters"><input id="search" type="search" placeholder="Search name, PNR or city" aria-label="Search calls"><select id="filter" aria-label="Filter by outcome"><option value="">All outcomes</option></select></div>
+    </div>
+    <div class="split">
       <div class="scroll"><table>
-        <thead><tr><th>Started</th><th>Passenger</th><th>Outcome</th><th>Status</th><th class="num">Length</th><th class="num">Reply delay</th></tr></thead>
+        <thead><tr><th>Started</th><th>Passenger</th><th>Original trip</th><th>Outcome</th><th>Status</th><th class="num">Length</th></tr></thead>
         <tbody id="calls"></tbody>
       </table></div>
+      <aside id="detail"></aside>
     </div>
-    <aside id="detail" aria-live="polite"><h2>Call details</h2><p class="muted">Select a call to see its transcript, airline system activity and handoff brief.</p></aside>
   </section>
 
-  <section>
-    <h2>Analytics</h2>
-    <p class="muted">Outcomes and airline system results come from real API responses. Language, mood and escalation reason are AI estimates from the transcript.</p>
-    <div id="charts" class="charts"></div>
-  </section>
-
-  <section>
+  <section id="operations">
     <h2>Operations</h2>
     <div class="ops">
-      <div>
-        <h3>Place a call</h3>
-        <form id="call-form">
-          <label for="phone">Passenger phone, with country code</label>
-          <div class="row"><input id="phone" type="tel" placeholder="+91 98765 43210" autocomplete="off" required><button class="primary">Call passenger</button></div>
-          <p id="call-result" role="status" class="muted"></p>
-        </form>
+      <div class="card"><h3>Agent status</h3><ul id="health" class="plain"><li class="muted">Checking</li></ul><dl id="agent" class="facts"></dl></div>
+      <div class="card"><h3>Place a phone call</h3>
+        <form id="call-form"><label for="phone">Passenger phone, with country code</label>
+          <div class="row"><input id="phone" type="tel" placeholder="+91 98765 43210" autocomplete="off" required><button class="primary">Call</button></div>
+          <p id="call-result" role="status" class="muted"></p></form>
+        <p class="muted">On a Bolna trial, only numbers you have verified in Bolna can be called.</p>
         <label class="switch"><input id="outbound" type="checkbox"> Allow calls from this dashboard</label>
-        <p class="muted">This switch does not affect web calls or calls started inside Bolna.</p>
-        <h3>System health</h3>
-        <ul id="health" class="plain"><li class="muted">Checking</li></ul>
-      </div>
-      <div><h3>Callback requests</h3><ul id="callbacks" class="plain"></ul></div>
-      <div><h3>Handoff briefs</h3><ul id="briefs" class="plain"></ul></div>
-      <div><h3>Errors</h3><ul id="errors" class="plain"></ul></div>
+        <p class="muted" id="outbound-note">This does not affect web calls or calls started inside Bolna.</p></div>
+      <div class="card"><h3>Rebookings and refunds</h3><ul id="actions" class="plain"></ul></div>
+      <div class="card"><h3>Callback queue</h3><ul id="callbacks" class="plain"></ul></div>
+      <div class="card"><h3>Escalation review</h3><ul id="briefs" class="plain"></ul></div>
+      <div class="card"><h3>Errors</h3><ul id="errors" class="plain"></ul></div>
     </div>
   </section>
+
+  <section id="analytics">
+    <h2>Analytics</h2>
+    <p class="muted">Outcomes come from the airline system's own responses. Language, mood and escalation reason are AI estimates from the transcript.</p>
+    <div id="charts" class="charts"></div>
+  </section>
 </main>
-<footer class="muted">Built for a Mesa School assessment using mock airline data. Not affiliated with IndiGo.</footer>
+<footer class="wrap muted">Built for a Mesa School assessment using mock airline data. Not affiliated with IndiGo.</footer>
 <script src="/app.js"></script>
 </body>
 </html>

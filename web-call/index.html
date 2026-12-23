@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101c46">
+<title>Call Indigo VoiceAssist</title>
+<style>
+:root{--ink:#14213d;--muted:#5a6478;--brand:#1f3fa6;--line:#d5dbe8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#101c46;color:#fff;font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 24px 24px;display:flex;flex-direction:column}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px;text-wrap:balance}p{margin:0 0 14px}.soft{color:#c3cdee}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:20px;letter-spacing:.08em;padding:13px 14px;border:0;border-radius:10px;color:var(--ink)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:54px;padding:0 20px;cursor:pointer;width:100%}
+:focus-visible{outline:3px solid #9db6ff;outline-offset:3px}
+.go{background:#fff;color:var(--brand);margin-top:16px}.go:disabled{opacity:.6}.end{background:#c8322a;color:#fff}.mute{background:#2b3a72;color:#fff}.mute[aria-pressed=true]{background:#fff;color:var(--ink)}
+#live{flex:1;display:flex;flex-direction:column}.status{text-align:center;margin:6px 0 0}#timer{font-variant-numeric:tabular-nums}
+#orb{width:112px;height:112px;border-radius:50%;margin:22px auto 14px;background:#3b62e0;box-shadow:0 0 0 calc(var(--v,0)*34px) rgba(120,152,255,.35);transition:box-shadow .1s}
+#lines{flex:1;min-height:150px;max-height:42vh;max-height:42dvh;overflow:auto;list-style:none;margin:0 0 16px;padding:0}#lines li{padding:8px 0;border-top:1px solid #2b3a72}#lines b{color:#c3cdee;font-weight:600;margin-right:6px}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+#error{background:#fff1ef;color:#7a1710;border-radius:10px;padding:12px 14px}
+details{margin-top:22px;border-top:1px solid #2b3a72;padding-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}td{padding:4px 16px 4px 0;vertical-align:top}
+footer{max-width:520px;margin:0 auto;padding:0 24px max(20px,env(safe-area-inset-bottom));font-size:13px;color:#c3cdee}
+@media (prefers-reduced-motion:reduce){#orb{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <p id="error" role="alert" hidden></p>
+  <section id="start">
+    <h1>A call about your cancelled flight</h1>
+    <p class="soft">Talk to the voice agent as if you were the passenger. It can move you to another flight or arrange a refund. Speak English, Hindi or both.</p>
+    <form id="form">
+      <div id="code-box"><label for="code">Access code</label><input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20"></div>
+      <button class="go" id="go">Start call</button>
+    </form>
+    <p class="soft" style="margin-top:12px">Your browser will ask to use the microphone. Choose Allow. Headphones give the clearest sound.</p>
+    <details><summary>Test bookings you can use</summary>
+      <table><tr><td>S B 7 K 2 P</td><td>Sharma</td></tr><tr><td>S B 8 M 4 Q</td><td>Gupta</td></tr><tr><td>S B 3 D 6 W</td><td>Das</td></tr></table>
+      <p class="soft">These are made-up records from the assignment.</p>
+    </details>
+  </section>
+  <section id="live" hidden>
+    <div id="orb" aria-hidden="true"></div>
+    <p class="status" id="status" role="status">Connecting</p><p class="status soft" id="timer"></p>
+    <ul id="lines" aria-label="Conversation"></ul>
+    <div class="row"><button class="mute" id="mute" aria-pressed="false" disabled>Mute</button><button class="end" id="end">End call</button></div>
+  </section>
+  <section id="done" hidden>
+    <h1 id="done-title">Call ended</h1><p class="soft" id="done-text" role="status"></p>
+    <button class="go" id="again">Call again</button>
+  </section>
+</main>
+<footer>Student project for Mesa School using mock airline data. Not affiliated with or endorsed by IndiGo. This is a call in your browser, not a phone call. Calls are recorded and transcribed for grading, so please do not share real personal details.</footer>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js" integrity="sha384-1zt/+hvN2dllTTC9DPNXfPrzLlCGtAgGX7sMObcI0t2LOW2juqMWBREw8ggQy0sN" crossorigin="anonymous"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const show = (id) => ['start', 'live', 'done'].forEach((s) => { $(s).hidden = s !== id; });
+const fail = (text) => { $('error').textContent = text; $('error').hidden = !text; };
+const post = async (path, body) => {
+  const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(json.error || 'Something went wrong. Please try again.'), { shown: true });
+  return json;
+};
+const HELP = {
+  microphone_denied: 'The microphone is blocked. Allow it for this site in your browser settings, then start again.',
+  at_capacity: 'All lines are busy. Please try again in a minute.',
+  connect_failed: 'The call could not connect. Check your internet connection, or switch between Wi-Fi and mobile data.',
+  call_rejected: 'The call was not accepted. Please try again.',
+  autoplay_blocked: 'Your browser blocked the sound. Tap Start call again.',
+};
+const RESULT = {
+  rebooked: ['You are rebooked', 'The airline system confirmed your new flight.'],
+  refunded: ['Your refund is raised', 'The airline system accepted your refund request.'],
+  callback: ['Call back requested', 'Your preferred time has been noted. It is not confirmed yet.'],
+  escalated: ['Passed to a colleague', 'The call was sent to a person.'],
+};
+// The code can come in the link after "#", which browsers do not send to servers.
+const linkCode = new URLSearchParams(location.hash.slice(1)).get('code');
+const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+if (linkCode) $('code').value = linkCode;
+$('code-box').hidden = Boolean(linkCode) || local;
+
+let call, answeredAt, ticker, sessionError, finished;
+const clock = () => { const s = Math.floor((Date.now() - answeredAt) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+async function finish(id, code) {
+  if (finished) return; finished = true;
+  const length = answeredAt ? clock() : null;
+  clearInterval(ticker); show('done');
+  $('done-title').textContent = 'Call ended';
+  $('done-text').textContent = `${length ? `The call lasted ${length}. ` : ''}Checking the result.`;
+  for (let i = 0; id && i < 8; i++) {
+    try {
+      const { outcome } = await post('/api/call-result', { id, code });
+      if (outcome !== 'in_progress' && (RESULT[outcome] || i > 4)) {
+        const [title, text] = RESULT[outcome] || ['Call ended', 'No booking change was made on this call.'];
+        $('done-title').textContent = title; $('done-text').textContent = `${text}${length ? ` The call lasted ${length}.` : ''}`;
+        return;
+      }
+    } catch { /* try again */ }
+    await new Promise((r) => setTimeout(r, 2500));
+  }
+  $('done-text').textContent = `${length ? `The call lasted ${length}. ` : ''}The result is not available yet.`;
+}
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault(); fail('');
+  if (!window.BolnaWebCall) return fail('The call service did not load. Check your internet connection and refresh the page.');
+  if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) return fail('This browser cannot make calls. Open this page in Chrome or Safari.');
+  const code = $('code').value.trim();
+  if (!code && !local) { $('code').focus(); return fail('Enter the access code to start.'); }
+  sessionError = null; answeredAt = null; finished = false;
+  $('lines').replaceChildren(); $('timer').textContent = ''; $('status').textContent = 'Connecting';
+  $('mute').disabled = true; $('mute').textContent = 'Mute'; $('mute').setAttribute('aria-pressed', false);
+  $('go').disabled = true; show('live');
+  call = new BolnaWebCall({ transcript: 'final', getSession: () => post('/api/call-session', { code }).catch((err) => { sessionError = err; throw err; }) });
+  call.on('state-change', (s) => { if (s === 'ringing') $('status').textContent = 'Ringing'; });
+  call.on('call-start', () => { answeredAt = Date.now(); $('status').textContent = 'On the call'; $('mute').disabled = false; ticker = setInterval(() => { $('timer').textContent = clock(); }, 500); });
+  call.on('volume-level', (v) => $('orb').style.setProperty('--v', v));
+  call.on('transcript', () => {
+    $('lines').replaceChildren(...call.getTranscript().map((l) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = l.role === 'user' ? 'You' : 'Agent'; li.append(b, l.text); return li; }));
+    $('lines').scrollTop = $('lines').scrollHeight;
+  });
+  call.on('call-end', ({ reason }) => { if (answeredAt) { if (reason === 'failed') fail('The connection dropped.'); finish(call.getRunId(), code); } });
+  try { await call.start(); } catch (err) {
+    if (finished || answeredAt) return;
+    clearInterval(ticker); show('start');
+    if (!stopped) fail(sessionError?.message || HELP[err?.code] || 'The call could not start. Please try again.');
+  } finally { $('go').disabled = false; stopped = false; }
+};
+let stopped = false;
+$('end').onclick = () => { if (!answeredAt) { stopped = true; show('start'); } call?.stop(); };
+$('mute').onclick = () => { const m = !call.isMuted(); call.setMuted(m); $('mute').textContent = m ? 'Unmute' : 'Mute'; $('mute').setAttribute('aria-pressed', m); };
+$('again').onclick = () => { finished = true; fail(''); show('start'); };
+</script>
+</body>
+</html>
