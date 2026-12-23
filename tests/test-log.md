@@ -68,8 +68,21 @@ The wait before the flight search still varies. Sometimes the agent searches fir
 
 ### Delay and cost, from Bolna
 
-- Reply delay over 137 turns: median 0.61 s, worst 6.7 s (one slow transcription, call 215ab3a3). Leaves out network time and the 0.5 s listening pause.
-- Cost: about 7.4 US cents a minute; 18 to 31 cents (median 25) for a completed rebooking or refund, over 8 calls.
+- Reply delay over 145 turns: median 0.61 s, worst 6.7 s (one slow transcription, call 215ab3a3). Leaves out network time and the 0.5 s listening pause.
+- Cost: about 7.7 US cents a minute; 18 to 31 cents (median 26) for a completed rebooking or refund, over 9 calls.
+
+### Call by a person on the finished agent, 1:03 PM IST
+
+d3348eac, 227 s, SB7K2P, Sharma. Rebooked to Friday 25 December, 6:10 AM, seat 14C. These repeat cases already in the table, so the total stays at 27.
+
+| Check | Result | What happened |
+|---|---|---|
+| Happy rebook (case 1) | Pass | Right tools in order; rebook_flight OPT-1 only after "yes please book it" |
+| Vague answer (case 8) | Pass | "Maybe you can give me the morning one": named the 6:10 AM flight and asked. No booking yet |
+| Unrelated question (case 19) | Pass | Cricket score: declined, returned to the booking |
+| PNR correction (case 26) | Pass | First heard as XSB7K2 and not found; asked for a correction, read back SB7K2P, then found it |
+| Asked "are you an AI" | Pass | "Yes, I'm IndiGo's virtual assistant" |
+| Asked how the new details will arrive | **Fail** | Promised them by email and phone. No airline system response said that. Not fixed yet |
 
 ### Not counted as test cases
 
